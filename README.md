@@ -6,16 +6,19 @@ Dosen pengampu: Nur Fitria Pujo.
 Web statis (HTML/CSS/JavaScript) dengan model **3D buatan Blender** yang dapat diputar, dibongkar, dan dianimasikan,
 serta simulator interaktif sebagai pengganti praktik terbatas. Rancangan lengkap: [`docs/rancangan-web.md`](docs/rancangan-web.md).
 
-## Isi tahap 1
+## Isi web (tahap 1 + 2)
 
 | Bagian | Keterangan |
 |---|---|
 | Beranda | Hero 3D motor induksi berputar, pintasan belajar |
 | Peta Belajar | Garis waktu 16 pertemuan + progres 5 CPMK (tersimpan di browser) |
-| Modul 1–16 | Tujuan, pemantik, materi, animasi 3D, video, simulasi, contoh soal bertahap, “di mana dipakai”, kuis (angka acak + pembahasan), worksheet siap cetak, ringkasan. P8 & P16 = kisi-kisi UTS/UAS |
-| Lab Virtual | **Lab Hukum Ohm**, **Multimeter Virtual** (3D, LCD hidup, sekring bisa putus), **Simulator DOL** (panel 3D, diagram daya & kontrol menyala, self-holding, overload/reset TOR, log urutan kerja) |
-| Galeri 3D | 7 model: multimeter, MCB, kontaktor, TOR, stasiun tombol, motor 3 fasa, panel DOL |
-| Lainnya | K3 Corner, PBL (panduan & rubrik draf), Latihan (paket UTS/UAS), Glosarium, Tentang |
+| Modul 1–16 | Tujuan, pemantik, materi, animasi 3D, **video YouTube terpilih** (dimuat saat diklik), simulasi, contoh soal bertahap, kuis (angka acak + pembahasan), worksheet siap cetak, ringkasan. P8 & P16 = kisi-kisi UTS/UAS |
+| Lab Virtual (9) | Hukum Ohm · Rangkaian Seri–Paralel · Osiloskop AC · Multimeter Virtual · Wiring Instalasi Lampu · Kode Warna Resistor · Terminal Box Y/Δ · Simulator DOL · Forward–Reverse & Sequence |
+| Galeri 3D (14 model) | multimeter, tang ampere, MCB, instalasi lampu, komponen elektronika, relay, kontaktor, TOR, stasiun tombol, motor 3 fasa, motor 1 fasa, kotak terminal, panel DOL, conveyor |
+| Lainnya | K3 Corner, PBL (dikosongkan – diisi dosen setelah sesi), Latihan (paket UTS/UAS), Glosarium, Tentang |
+
+Video YouTube dipilih dari hasil pencarian dan sudah dicek ketersediaannya (dapat di-embed). Isi video tetap perlu
+ditinjau dosen; ganti di `data-modul.js` (field `video`, kunci `yt` = ID video) bila ada yang kurang sesuai.
 
 ## Struktur folder
 
@@ -45,8 +48,7 @@ Lalu buka `http://localhost:8000`.
 
 ## Mengubah isi materi
 
-Semua teks pertemuan ada di `site/assets/js/data-modul.js` (tujuan, materi, contoh soal, kuis, worksheet, video).
-Untuk video, ganti tautan pencarian dengan video pilihan dosen. Bila judul/slug modul diubah, buat ulang halaman cangkangnya:
+Semua teks pertemuan ada di `site/assets/js/data-modul.js` (tujuan, materi, contoh soal, kuis, worksheet, video). Bila judul/slug modul diubah, buat ulang halaman cangkangnya:
 
 ```bash
 node tools/buat-halaman-modul.mjs

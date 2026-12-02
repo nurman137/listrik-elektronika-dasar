@@ -94,12 +94,19 @@ function halamanModul() {
   }
 
   const video = tambah("video", "Video", m.video?.length ? blok("video", "🎬", "Video pembelajaran",
-    h("p", {}, "Tonton video kurasi berikut lalu jawab pertanyaan pemandu di worksheet."),
-    h("div", { class: "video-daftar" }, m.video.map((v) => h("div", { class: "kartu" },
-      h("span", { class: "ikon", "aria-hidden": "true" }, "▶️"),
-      h("div", {}, h("b", {}, v.judul), h("p", { style: "margin:.2em 0" }, v.ket),
-        h("a", { href: `https://www.youtube.com/results?search_query=${encodeURIComponent(v.cari)}`, target: "_blank", rel: "noopener" }, "Cari video di YouTube ↗"))))),
-    h("p", { class: "keterangan-3d" }, "Catatan dosen: tautan pencarian dapat diganti dengan video pilihan (embed) pada data-modul.js.")) : null);
+    h("p", {}, "Tonton video berikut lalu jawab pertanyaan pemandu (bagian dari worksheet/analisis video)."),
+    h("div", { class: "grid grid-2" }, m.video.map((v) => {
+      const bingkai = h("button", { class: "yt-muka", type: "button", "aria-label": `Putar video: ${v.judul}`,
+        style: `background-image:url(https://i.ytimg.com/vi/${v.yt}/hqdefault.jpg)` }, h("span", { class: "yt-play", "aria-hidden": "true" }, "▶"));
+      bingkai.addEventListener("click", () => {
+        bingkai.replaceWith(h("iframe", { class: "yt-frame", src: `https://www.youtube-nocookie.com/embed/${v.yt}?autoplay=1&rel=0`,
+          title: v.judul, allow: "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture", allowfullscreen: true, loading: "lazy" }));
+      });
+      return h("div", { class: "kartu", style: "padding:12px" }, bingkai,
+        h("b", { style: "display:block;margin-top:8px" }, v.judul),
+        h("small", { class: "keterangan-3d" }, `Kanal: ${v.kanal} · `, h("a", { href: `https://www.youtube.com/watch?v=${v.yt}`, target: "_blank", rel: "noopener" }, "buka di YouTube ↗")),
+        h("p", { style: "margin:.4em 0 0" }, h("b", {}, "Pertanyaan pemandu: "), v.ket));
+    }))) : null);
 
   const lab = tambah("lab", "Lab Virtual", m.lab?.length ? blok("lab", "🧪", "Simulasi / Lab Virtual",
     h("div", { class: "grid grid-2" }, m.lab.map((l) => h("a", { class: "kartu fitur-kartu", href: url(l.href) },

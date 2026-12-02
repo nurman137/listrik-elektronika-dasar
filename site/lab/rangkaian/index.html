@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab Rangkaian Seri–Paralel | Lab Listrik Virtual</title>
+<meta name="description" content="Simulator tiga lampu dalam rangkaian seri, paralel, dan kombinasi.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="importmap">{"imports":{"three":"../../assets/vendor/three/three.module.js","three/addons/":"../../assets/vendor/three/addons/"}}</script>
+<script type="module" src="../../assets/js/site.js"></script>
+<script type="module" src="../../assets/js/sim-rangkaian.js"></script>
+</head>
+<body data-root="../../">
+<main class="wadah">
+  <nav class="remah" aria-label="Remah roti"><a href="../../">Beranda</a> › <a href="../">Lab Virtual</a> › <span aria-current="page">Lab Rangkaian Seri–Paralel</span></nav>
+  <h1>Lab Rangkaian Seri–Paralel</h1>
+  <p>Pilih jenis rangkaian, atur tegangan dan resistansi tiap lampu, lalu klik lampu untuk melepas/memasang. Amati tegangan, arus, dan nyala setiap lampu. Terkait <a href="../../modul/03-seri-paralel/">Pertemuan 3</a>.</p>
+  <div class="lab-tata">
+    <div>
+      <div class="pilihan" id="pilihTopo" style="margin-bottom:10px">
+        <button type="button" class="aktif" data-topo="seri">Seri</button><button type="button" data-topo="paralel">Paralel</button><button type="button" data-topo="kombinasi">Kombinasi</button>
+      </div>
+      <svg id="rangkaian" class="svg-rangkaian" viewBox="0 0 560 300" role="img" aria-label="Rangkaian tiga lampu"></svg>
+      <div class="nilai-besar" style="margin-top:12px">
+        <div><small>Resistansi total R<sub>t</sub></small><b id="nRt">–</b></div>
+        <div><small>Arus total I</small><b id="nIt">–</b></div>
+        <div><small>Daya total</small><b id="nPt">–</b></div>
+      </div>
+      <p class="catatan" id="nKCL" style="font-family:var(--mono)"></p>
+    </div>
+    <div class="panel-kontrol">
+      <div class="kartu">
+        <h2 style="margin-top:0">Kendali</h2>
+        <div class="slider-baris"><label for="sV">Tegangan V</label><input id="sV" type="range" min="0" max="24" step="0.5" value="12"><output id="oV">12 V</output></div>
+        <div class="slider-baris"><label for="sR0">R lampu L1</label><input id="sR0" type="range" min="1" max="60" value="12"><output id="oR0">12 Ω</output></div>
+        <div class="slider-baris"><label for="sR1">R lampu L2</label><input id="sR1" type="range" min="1" max="60" value="12"><output id="oR1">12 Ω</output></div>
+        <div class="slider-baris"><label for="sR2">R lampu L3</label><input id="sR2" type="range" min="1" max="60" value="12"><output id="oR2">12 Ω</output></div>
+      </div>
+      <div class="kartu tabel-gulir"><table><thead><tr><th>Lampu</th><th>R (Ω)</th><th>V (volt)</th><th>I (A)</th><th>P (W)</th></tr></thead><tbody id="tabel"></tbody></table></div>
+      <div class="kartu">
+        <h2 style="margin-top:0">Tantangan <span id="skor" class="lencana"></span></h2>
+        <ol id="tugas" class="tantangan"></ol>
+      </div>
+    </div>
+  </div>
+</main>
+</body>
+</html>

@@ -382,6 +382,14 @@ listrik-elektronika-dasar/
 
 ---
 
+## 9a. Status Pengerjaan
+
+| Tahap | Status |
+|---|---|
+| 1 | Selesai – kerangka web, 16 modul, 7 model 3D, Lab Ohm, Multimeter Virtual, Simulator DOL |
+| 2 | Selesai – 7 model 3D tambahan (motor 1 fasa, kotak terminal, instalasi lampu, relay, conveyor, tang ampere, komponen elektronika); simulator Seri–Paralel, Osiloskop AC, Wiring Lampu, Kode Warna Resistor, Terminal Box Y/Δ, Forward–Reverse & Sequence; video YouTube terpilih di 14 pertemuan. Panel distribusi + ELCB dan video render Blender ditunda. Halaman PBL dikosongkan atas permintaan dosen |
+| 3 | Belum – Mode Teknisi, bank soal mode ujian, galeri PBL, AR |
+
 ## 10. Hal yang Perlu Dikonfirmasi
 
 1. ~~**Pertemuan 9**~~ — disetujui: "Kemagnetan, Elektromagnetisme & Pengantar Motor Listrik".

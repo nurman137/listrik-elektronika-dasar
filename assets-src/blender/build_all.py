@@ -4,7 +4,7 @@ Cara pakai:
   Dengan Blender      : blender -b -P build_all.py -- [nama_model ...] [--no-render]
   Dengan modul bpy    : python build_all.py [nama_model ...] [--no-render]
 
-Nama model: multimeter, kontaktor, tor, tombol, mcb, motor3f, panel_dol
+Nama model: lihat daftar MODELS di bawah
 """
 import os
 import sys
@@ -19,9 +19,12 @@ OUT_GLB = os.path.join(ROOT, "site", "assets", "models")
 OUT_IMG = os.path.join(ROOT, "site", "assets", "img", "models")
 OUT_BLEND = os.path.join(HERE, "blend")
 
-MODELS = ["multimeter", "kontaktor", "tor", "tombol", "mcb", "motor3f", "panel_dol"]
+MODELS = ["multimeter", "kontaktor", "tor", "tombol", "mcb", "motor3f", "panel_dol",
+          "motor1f", "terminal_box", "instalasi_lampu", "relay", "conveyor", "tang_ampere", "elektronika"]
 # arah kamera poster per model (x, y, z)
-VIEWS = {"motor3f": (1.0, -1.4, 0.7), "panel_dol": (0.35, -1.6, 0.35), "multimeter": (0.6, -1.6, 0.6)}
+VIEWS = {"motor3f": (1.0, -1.4, 0.7), "motor1f": (1.0, -1.4, 0.7), "panel_dol": (0.35, -1.6, 0.35), "multimeter": (0.6, -1.6, 0.6),
+         "terminal_box": (0.3, -1.0, 1.4), "instalasi_lampu": (0.25, -1.6, 0.35), "conveyor": (0.8, -1.4, 0.9),
+         "elektronika": (0.4, -1.2, 1.1), "relay": (0.8, -1.4, 0.7)}
 
 
 def build(name, render=True):

@@ -342,3 +342,9 @@ dialog.galeri .viewer3d { height: min(70vh, 560px); }
 .titik.hitam { fill: #1b2430; }
 #pilihProbe button[data-probe="merah"].aktif { background: #c8202a; border-color: #c8202a; }
 #pilihProbe button[data-probe="hitam"].aktif { background: #1b2430; border-color: #1b2430; }
+
+/* video YouTube (dimuat saat diklik) */
+.yt-muka, .yt-frame { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 10px; }
+.yt-muka { background: #000 center / cover no-repeat; cursor: pointer; position: relative; }
+.yt-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 64px; height: 44px; border-radius: 12px; background: rgba(200, 32, 42, .92); color: #fff; font-size: 22px; display: grid; place-items: center; }
+.yt-muka:hover .yt-play { background: #c8202a; }

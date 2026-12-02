@@ -23,10 +23,18 @@ export const NAMA_KLIP = {
   stop: "STOP motor",
   overload_trip: "Simulasi overload",
   reset_tor: "Reset TOR",
+  saklar_sentrifugal: "Saklar sentrifugal",
+  pasang_bintang: "Pasang bintang (Y)",
+  pasang_segitiga: "Pasang segitiga (Δ)",
+  nyalakan: "Nyalakan",
+  relay_tarik: "Tarik relay",
+  maju: "Maju",
+  mundur: "Mundur",
+  rahang_buka: "Buka rahang",
 };
 const KLIP_LOOP = new Set(["rotor_putar"]);
 // klip yang diputar sekali lalu kembali sendiri ke awal
-const KLIP_SEKALI = new Set(["tekan_start", "tekan_stop", "tekan_estop", "selektor_putar", "start", "stop", "overload_trip", "reset_tor", "trip", "reset"]);
+const KLIP_SEKALI = new Set(["tekan_start", "tekan_stop", "tekan_estop", "selektor_putar", "start", "stop", "overload_trip", "reset_tor", "trip", "reset", "saklar_sentrifugal", "maju", "mundur", "rahang_buka"]);
 
 function webglAda() {
   try {

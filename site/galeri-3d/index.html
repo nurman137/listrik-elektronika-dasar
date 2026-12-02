@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Galeri 3D | Lab Listrik Virtual</title>
-<meta name="description" content="Galeri model 3D komponen listrik buatan Blender: multimeter, MCB, kontaktor, TOR, tombol tekan, motor, panel DOL.">
+<meta name="description" content="Galeri 14 model 3D komponen listrik buatan Blender.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
 <link rel="stylesheet" href="../assets/css/style.css">
 <script type="importmap">{"imports":{"three":"../assets/vendor/three/three.module.js","three/addons/":"../assets/vendor/three/addons/"}}</script>
@@ -20,6 +20,13 @@
     { id: "tombol", judul: "Stasiun tombol tekan", ket: "Emergency stop, START (NO), STOP (NC) dengan blok kontak. Animasi: tekan tiap tombol, bongkar.", modul: "12-komponen-kontrol" },
     { id: "motor3f", judul: "Motor induksi 3 fasa", ket: "Rangka bersirip, stator, rotor sangkar, bantalan, kipas, kotak terminal (jumper Y), papan nama. Animasi: putar rotor, bongkar.", modul: "11-motor-3-fasa", view: [1.0, -1.4, 0.7] },
     { id: "panel_dol", judul: "Panel starter DOL", ket: "Q1, F2, K1, F3, X1, stasiun tombol & lampu, motor. Animasi: start, stop, overload, reset TOR.", modul: "13-dol-starter", view: [0.35, -1.6, 0.35] },
+    { id: "tang_ampere", judul: "Tang ampere (clamp meter)", ket: "Rahang inti trafo arus menjepit satu kabel. Animasi: buka rahang.", modul: "04-alat-ukur", view: [0.4, -1.5, 0.5] },
+    { id: "instalasi_lampu", judul: "Instalasi lampu", ket: "MCB, sakelar tunggal, T-dos, fitting + lampu; kabel L/N/PE di dalam dinding. Animasi: nyalakan.", modul: "06-instalasi-lampu", view: [0.25, -1.6, 0.35] },
+    { id: "elektronika", judul: "Komponen elektronika", ket: "Resistor, diode, LED, transistor, kapasitor di breadboard (statis, dengan label).", modul: "07-elektronika-dasar", view: [0.4, -1.2, 1.1] },
+    { id: "relay", judul: "Relay 12 V", ket: "Kumparan, armatur, kontak COM/NO/NC, tutup transparan. Animasi: tarik relay, bongkar.", modul: "07-elektronika-dasar", view: [0.8, -1.4, 0.7] },
+    { id: "motor1f", judul: "Motor 1 fasa kapasitor start", ket: "Kapasitor start, belitan bantu, saklar sentrifugal. Animasi: putar rotor, saklar sentrifugal, bongkar.", modul: "10-motor-1-fasa", view: [1.0, -1.4, 0.7] },
+    { id: "terminal_box", judul: "Kotak terminal Y/Δ", ket: "Terminal U1 V1 W1 / W2 U2 V2, plat jumper bintang & segitiga. Animasi: pasang Y, pasang Δ.", modul: "11-motor-3-fasa", view: [0.3, -1.0, 1.4] },
+    { id: "conveyor", judul: "Belt conveyor", ket: "Sabuk, roller, motor penggerak. Animasi: maju, mundur.", modul: "14-sequence-interlock", view: [0.8, -1.4, 0.9] },
   ];
   const grid = document.getElementById("grid");
   const dlg = document.getElementById("dlg");

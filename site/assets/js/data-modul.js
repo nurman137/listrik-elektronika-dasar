@@ -79,8 +79,8 @@ export const MODUL = [
     ],
     model: [M("mcb", "MCB 1 kutub", "Klik “Trip” untuk melihat bimetal melengkung dan tuas jatuh ke OFF. Aktifkan “Tembus pandang” untuk melihat isi MCB.")],
     video: [
-      { judul: "Bahaya arus bocor dan fungsi grounding", cari: "bahaya arus bocor grounding bodi mesin", ket: "Catat: jalur arus bocor tanpa dan dengan grounding." },
-      { judul: "Cara kerja ELCB / RCCB", cari: "cara kerja ELCB RCCB", ket: "Catat: apa yang dibandingkan oleh ELCB?" },
+      { yt: "B-MVoPLvLiY", judul: "Fungsi grounding listrik rumah dan bahaya listrik tanpa grounding", kanal: "Pono Kayo Official", ket: "Gambarkan jalur arus bocor tanpa dan dengan grounding." },
+      { yt: "7ewdWXLRmV8", judul: "Cara kerja pengaman listrik arus bocor ELCB", kanal: "KHALIF AnG", ket: "Apa yang dibandingkan ELCB sehingga bisa mendeteksi arus bocor?" },
     ],
     lab: [],
     contoh: [{
@@ -139,8 +139,11 @@ export const MODUL = [
         <p>Daya yang hilang pada kabel (<i>I²R</i>) berubah menjadi panas. Itulah sebabnya arus besar membutuhkan kabel berpenampang lebih besar.</p>` },
     ],
     model: [],
-    video: [{ judul: "Hukum Ohm dengan analogi air", cari: "hukum ohm analogi air tegangan arus hambatan", ket: "Catat analogi untuk V, I, dan R." }],
-    lab: [{ href: "lab/ohm/", judul: "Lab Hukum Ohm", ket: "Atur V dan R, amati arus, daya, dan nyala lampu." }],
+    video: [
+      { yt: "xt8Um5Z0oPA", judul: "Hukum Ohm – konsep tegangan, kuat arus, hambatan", kanal: "Tutorial Sains", ket: "Catat analogi/penjelasan untuk V, I, dan R." },
+      { yt: "gfUIa1R39vI", judul: "Cara mencari arus, tegangan, resistansi, dan daya listrik", kanal: "JAGO LISTRIK", ket: "Kerjakan ulang satu contoh soal dari video." },
+    ],
+    lab: [{ href: "lab/ohm/", judul: "Lab Hukum Ohm", ket: "Atur V dan R, amati arus, daya, dan nyala lampu." }, { href: "lab/rangkaian/", judul: "Lab Rangkaian Seri–Paralel", ket: "Lanjutkan ke tiga lampu seri/paralel." }],
     contoh: [
       { soal: "Solenoid valve 24 V DC memiliki resistansi kumparan 48 Ω. Hitung arus dan dayanya.", langkah: ["I = V / R = 24 / 48 = 0,5 A.", "P = V × I = 24 × 0,5 = 12 W."], jawab: "I = 0,5 A; P = 12 W." },
       { soal: "Elemen pemanas 220 V – 1.000 W menyala 8 jam/hari selama 30 hari. Hitung arus, resistansi, energi, dan biaya (tarif contoh Rp1.444,70/kWh).", langkah: ["I = P / V = 1.000 / 220 ≈ 4,55 A.", "R = V² / P = 220² / 1.000 = 48,4 Ω.", "Energi = 1 kW × 8 jam × 30 = 240 kWh.", "Biaya = 240 × Rp1.444,70 ≈ Rp346.728."], jawab: "I ≈ 4,55 A; R = 48,4 Ω; 240 kWh; ± Rp346.700/bulan." },
@@ -186,8 +189,11 @@ export const MODUL = [
         <p><b>Hukum Kirchhoff arus (KCL):</b> jumlah arus masuk titik cabang = jumlah arus keluar.<br><b>Hukum Kirchhoff tegangan (KVL):</b> jumlah tegangan pada satu loop tertutup = 0.</p>` },
     ],
     model: [],
-    video: [{ judul: "Rangkaian seri dan paralel", cari: "rangkaian seri dan paralel lampu penjelasan", ket: "Bandingkan nyala lampu pada rangkaian seri dan paralel." }],
-    lab: [{ href: "lab/ohm/", judul: "Lab Hukum Ohm", ket: "Simulator rangkaian seri-paralel lengkap hadir pada tahap 2." }],
+    video: [
+      { yt: "ixz8OwxvQJA", judul: "Rangkaian seri dan paralel", kanal: "Sumber Belajar", ket: "Apa yang terjadi bila satu lampu dilepas pada seri dan paralel?" },
+      { yt: "JgazU-AUKNw", judul: "Hukum Kirchhoff, rangkaian seri dan paralel", kanal: "Fisika PERDANA", ket: "Tuliskan bunyi Hukum Kirchhoff arus dan tegangan." },
+    ],
+    lab: [{ href: "lab/rangkaian/", judul: "Lab Rangkaian Seri–Paralel", ket: "Tiga lampu seri, paralel, kombinasi: lepas lampu, ukur V dan I tiap lampu." }, { href: "lab/ohm/", judul: "Lab Hukum Ohm", ket: "Tabel pengamatan dan grafik V–I." }],
     contoh: [{ soal: "R₁ = 10 Ω dirangkai seri dengan paralel R₂ = 20 Ω dan R₃ = 20 Ω, sumber 12 V. Hitung R<sub>t</sub>, I total, V₁, V₂₃, I₂.", langkah: ["R₂₃ = 20×20/(20+20) = 10 Ω.", "R<sub>t</sub> = R₁ + R₂₃ = 10 + 10 = 20 Ω.", "I = 12/20 = 0,6 A.", "V₁ = 0,6×10 = 6 V; V₂₃ = 0,6×10 = 6 V.", "I₂ = I₃ = 6/20 = 0,3 A (cek KCL: 0,3 + 0,3 = 0,6 A ✓)."], jawab: "R<sub>t</sub> = 20 Ω; I = 0,6 A; V₁ = 6 V; V₂₃ = 6 V; I₂ = 0,3 A." }],
     dipakai: [{ alat: "Lampu indikator panel", ket: "Dipasang paralel agar satu putus tidak mematikan yang lain." }, { alat: "Heater mesin moulding", ket: "Beberapa heater paralel untuk menambah daya." }, { alat: "Sensor & pembagi tegangan", ket: "Potensiometer sebagai pembagi tegangan untuk pengatur kecepatan." }],
     kuis: [
@@ -231,8 +237,11 @@ export const MODUL = [
         <li>Periksa probe dan kabel; jangan memakai probe yang isolasinya rusak.</li>
         <li><b>Tang ampere (clamp meter)</b> mengukur arus AC tanpa memutus rangkaian – cukup menjepit <i>satu</i> penghantar.</li></ul>` },
     ],
-    model: [M("multimeter", "Multimeter digital", "Klik “Putar selektor” untuk melihat posisi selektor; “Bongkar” untuk melihat PCB, sekring, dan baterai.", [0.6, -1.6, 0.6])],
-    video: [{ judul: "Cara menggunakan multimeter digital", cari: "cara menggunakan multimeter digital mengukur tegangan arus resistansi", ket: "Catat posisi selektor dan jack untuk tiap pengukuran." }],
+    model: [M("multimeter", "Multimeter digital", "Klik “Putar selektor” untuk melihat posisi selektor; “Bongkar” untuk melihat PCB, sekring, dan baterai.", [0.6, -1.6, 0.6]), M("tang_ampere", "Tang ampere (clamp meter)", "Klik “Buka rahang”: rahang menjepit SATU kabel fasa untuk mengukur arus AC tanpa memutus rangkaian.", [0.4, -1.5, 0.5])],
+    video: [
+      { yt: "pMVZVOn8Kss", judul: "Fungsi dan cara penggunaan multimeter digital", kanal: "IDEGUA", ket: "Catat posisi selektor dan jack untuk setiap pengukuran." },
+      { yt: "1oD3yOfpdug", judul: "Cara mengukur arus dan tegangan AC/DC dengan multitester", kanal: "Hadi putra nganjuk", ket: "Bagaimana multimeter dipasang saat mengukur arus?" },
+    ],
     lab: [{ href: "lab/multimeter/", judul: "Multimeter Virtual", ket: "Ukur tegangan, arus, resistansi, dan cari kabel putus – tanpa risiko." }],
     contoh: [{ soal: "Multimeter pada mode V= menampilkan “−12,0”. Apa artinya?", langkah: ["Tanda minus menunjukkan polaritas probe terbalik.", "Probe merah menempel pada titik yang potensialnya lebih rendah (kutub −).", "Besarnya tegangan tetap 12,0 V."], jawab: "Tegangan 12 V dengan probe terbalik – tidak berbahaya pada multimeter digital." }],
     dipakai: [{ alat: "Kumparan motor", ket: "Mengukur resistansi belitan untuk mendeteksi belitan putus." }, { alat: "Kabel mesin", ket: "Uji continuity untuk mencari kabel putus." }, { alat: "Panel kontrol", ket: "Mengukur tegangan kontrol 24 V DC / 220 V AC." }],
@@ -273,8 +282,11 @@ export const MODUL = [
         <li><b>PHB (panel hubung bagi)</b> – tempat MCB untuk setiap kelompok beban.</li></ul>` },
     ],
     model: [M("mcb", "MCB 1 kutub", "Bandingkan klip “Trip” (beban lebih: bimetal melengkung) dan “Matikan” (manual). Aktifkan tembus pandang untuk melihat kumparan magnetik dan pemadam busur.")],
-    video: [{ judul: "Gelombang AC, nilai rms, dan 3 fasa", cari: "listrik AC nilai rms 3 fasa penjelasan", ket: "Catat hubungan V puncak dan V rms." }, { judul: "Cara kerja MCB", cari: "cara kerja MCB bimetal magnetik", ket: "Bedakan proteksi termal dan magnetik." }],
-    lab: [],
+    video: [
+      { yt: "m8eeIbVUp64", judul: "Mengenal 1 phase dan 3 phase di panel listrik dengan tang ampere", kanal: "Pelatihan Engineering MEP,HVAC", ket: "Berapa tegangan fasa–netral dan fasa–fasa yang terukur?" },
+      { yt: "UROowa1q_RI", judul: "Cara kerja MCB saat trip dan bagian-bagiannya", kanal: "Azis Kurniawan", ket: "Bedakan cara kerja bagian termal dan magnetik MCB." },
+    ],
+    lab: [{ href: "lab/osiloskop/", judul: "Osiloskop AC", ket: "Gelombang 1 & 3 fasa, V puncak, V rms, periode, dan diagram fasor." }],
     contoh: [{ soal: "Hitung tegangan puncak dari 220 V rms dan tegangan fasa–fasa sistem 3 fasa bila V<sub>LN</sub> = 220 V.", langkah: ["V<sub>puncak</sub> = √2 × 220 ≈ 311 V.", "V<sub>LL</sub> = √3 × 220 ≈ 381 V (disebut 380 V)."], jawab: "≈ 311 V puncak; ≈ 380 V antarfasa." }],
     dipakai: [{ alat: "Panel listrik bengkel", ket: "Setiap mesin memiliki MCB tersendiri." }, { alat: "Motor 3 fasa", ket: "Membutuhkan 380 V antarfasa." }, { alat: "Stop kontak mesin portabel", ket: "Wajib dilindungi ELCB 30 mA." }],
     kuis: [
@@ -290,7 +302,7 @@ export const MODUL = [
 
   // ------------------------------------------------------------------ 6
   {
-    no: 6, slug: "06-instalasi-lampu", judul: "Instalasi Lampu dan Sakelar", cpmk: [3], jenis: "modul", k3: true,
+    no: 6, slug: "06-instalasi-lampu", judul: "Instalasi Lampu dan Sakelar", cpmk: [3], jenis: "modul", gambar: "assets/img/models/instalasi_lampu.png", k3: true,
     ringkas: "Simbol instalasi, lampu dan sakelar, wiring diagram sederhana, proteksi dan keselamatan instalasi.",
     tujuan: ["Membaca simbol instalasi listrik.", "Membaca dan menjelaskan wiring diagram instalasi lampu sederhana (sakelar tunggal, seri, tukar).", "Menjelaskan urutan kerja dan aspek keselamatan pemasangan instalasi."],
     pemantik: "Lampu kerja di atas mesin bubut sudah dimatikan dari sakelar, tetapi saat mengganti bohlam teknisi tetap tersengat. Kesalahan pemasangan apa yang mungkin terjadi?",
@@ -326,9 +338,12 @@ export const MODUL = [
         <li>Pasang pipa, kotak sambung (T-dos), dan tarik kabel sesuai warna PUIL.</li><li>Sambung dengan terminal/konektor yang benar (bukan dililit lakban saja).</li>
         <li>Uji continuity dan isolasi sebelum diberi tegangan.</li><li>Beri tegangan, uji fungsi, rapikan, dan dokumentasikan.</li></ol>` },
     ],
-    model: [],
-    video: [{ judul: "Instalasi sakelar tunggal dan sakelar tukar", cari: "instalasi listrik sakelar tukar lampu tangga wiring", ket: "Catat jalur kabel fasa dan netral." }],
-    lab: [],
+    model: [M("instalasi_lampu", "Instalasi lampu sakelar tunggal", "Klik “Nyalakan”, lalu aktifkan “Tembus pandang” untuk melihat jalur kabel L, N, PE di dalam dinding.", [0.25, -1.6, 0.35])],
+    video: [
+      { yt: "KpdnmyDqiD0", judul: "Cara memasang saklar tunggal 1 lampu + 1 stop kontak", kanal: "Andi Kristyawan", ket: "Kabel apa yang diputus oleh saklar?" },
+      { yt: "f2BIJLL5Op4", judul: "Diagram pemasangan saklar tukar (saklar hotel/lorong)", kanal: "Empri zetrum", ket: "Gambar ulang diagram saklar tukar dari video." },
+    ],
+    lab: [{ href: "lab/wiring-lampu/", judul: "Wiring Instalasi Lampu", ket: "Pasang kabel sakelar tunggal dan sakelar tukar, lalu periksa otomatis." }],
     contoh: [{ soal: "Dua sakelar tukar mengendalikan satu lampu tangga. Lampu sedang menyala dengan S1 = A dan S2 = A. Apa yang terjadi bila S2 dipindah ke B, lalu S1 dipindah ke B?", langkah: ["S1 = A, S2 = B → jalur terputus → lampu padam.", "S1 = B, S2 = B → jalur tersambung lewat kabel penukar kedua → lampu menyala."], jawab: "Padam, lalu menyala kembali – setiap perpindahan sakelar membalik keadaan lampu." }],
     dipakai: [{ alat: "Lampu kerja mesin", ket: "Lampu 24 V/220 V pada mesin bubut & frais." }, { alat: "Lampu tangga bengkel", ket: "Sakelar tukar di bawah dan di atas tangga." }, { alat: "Penerangan bengkel", ket: "Beberapa kelompok lampu dengan sakelar seri." }],
     kuis: [
@@ -344,7 +359,7 @@ export const MODUL = [
 
   // ------------------------------------------------------------------ 7
   {
-    no: 7, slug: "07-elektronika-dasar", judul: "Komponen Elektronika Dasar", cpmk: [3], jenis: "modul",
+    no: 7, slug: "07-elektronika-dasar", judul: "Komponen Elektronika Dasar", cpmk: [3], jenis: "modul", gambar: "assets/img/models/relay.png",
     ringkas: "Resistor, diode dan LED, transistor sebagai switch, relay dan aplikasinya pada mesin.",
     tujuan: ["Mengidentifikasi resistor, diode, LED, transistor, dan relay.", "Menjelaskan fungsi dan aplikasi dasar masing-masing komponen.", "Menghitung resistor seri LED dan membaca kode warna resistor."],
     pemantik: "Sensor proximity pada mesin pres hanya mengeluarkan arus beberapa puluh mA, tetapi harus menggerakkan solenoid valve yang butuh arus jauh lebih besar. Komponen apa yang menjembataninya?",
@@ -370,9 +385,12 @@ export const MODUL = [
         <ul><li><b>COM</b> – kontak bersama; <b>NO</b> (normally open) – tertutup saat kumparan aktif; <b>NC</b> (normally closed) – terbuka saat kumparan aktif.</li>
         <li>Pasang <b>diode flyback</b> paralel terbalik pada kumparan DC untuk meredam tegangan induksi saat kumparan dimatikan.</li></ul>` },
     ],
-    model: [],
-    video: [{ judul: "Transistor sebagai saklar menggerakkan relay", cari: "transistor sebagai saklar relay dioda flyback", ket: "Catat fungsi resistor basis dan diode flyback." }],
-    lab: [],
+    model: [M("elektronika", "Komponen elektronika di breadboard", "Aktifkan “Label”: resistor, diode, LED, transistor, kapasitor. Perhatikan tanda polaritas.", [0.4, -1.2, 1.1]), M("relay", "Relay 12 V", "Klik “Tarik relay”: armatur tertarik, kontak COM pindah dari NC ke NO.", [0.8, -1.4, 0.7])],
+    video: [
+      { yt: "jO3U_0ClGNs", judul: "Cara kerja transistor sebagai sakelar", kanal: "Khusnul Hidayat", ket: "Kapan transistor dalam kondisi cut-off dan saturasi?" },
+      { yt: "uZVi2WXWgzY", judul: "Transistor sebagai saklar", kanal: "Tasdik Darmana", ket: "Komponen apa saja yang dipakai dan apa fungsinya?" },
+    ],
+    lab: [{ href: "lab/resistor/", judul: "Kode Warna Resistor", ket: "Warna ↔ nilai, 4 & 5 gelang, dengan mode latihan." }],
     contoh: [{ soal: "LED merah (V<sub>LED</sub> = 2 V, I = 20 mA) akan dipasang pada sumber 12 V. Hitung resistor serinya.", langkah: ["R = (12 − 2) / 0,02 = 500 Ω.", "Pilih nilai standar terdekat di atasnya: 510 Ω (atau 560 Ω).", "Daya resistor: P = I²R = 0,02² × 510 ≈ 0,2 W → gunakan resistor ¼ W atau ½ W."], jawab: "R ≈ 510 Ω, ¼–½ W." }],
     dipakai: [{ alat: "Sensor proximity → relay", ket: "Menggerakkan solenoid valve pada jig/fixture." }, { alat: "Lampu indikator LED", ket: "Indikator status mesin 24 V." }, { alat: "Penyearah", ket: "Catu daya DC untuk kontrol mesin." }],
     kuis: [
@@ -437,7 +455,10 @@ export const MODUL = [
       M("kontaktor", "Kontaktor – contoh elektromagnet", "Klik “Beri tegangan kumparan”, lalu aktifkan tembus pandang untuk melihat armatur tertarik ke inti besi."),
       M("motor3f", "Motor listrik – bagian-bagiannya", "Klik “Bongkar” untuk melihat stator, rotor, bantalan, dan kipas. Aktifkan “Label” untuk nama bagian.", [1.0, -1.4, 0.7]),
     ],
-    video: [{ judul: "Elektromagnet dan kaidah tangan kiri Fleming", cari: "elektromagnet kaidah tangan kiri fleming motor listrik", ket: "Catat arah medan, arus, dan gaya." }],
+    video: [
+      { yt: "aBBgKMZTTMc", judul: "Kaidah tangan kiri Fleming – arah arus, gaya, medan magnet", kanal: "Anisa Nurul Hidayat", ket: "Peragakan kaidah tangan kiri dan tuliskan arti tiap jari." },
+      { yt: "BeYHcg5l_E0", judul: "Kaidah tangan kiri Fleming", kanal: "wahyu wibowo channel", ket: "Hubungkan kaidah ini dengan prinsip kerja motor." },
+    ],
     lab: [],
     contoh: [{ soal: "Penghantar sepanjang 0,2 m membawa arus 10 A dalam medan magnet 0,8 T (tegak lurus). Hitung gayanya.", langkah: ["F = B × I × L.", "F = 0,8 × 10 × 0,2 = 1,6 N."], jawab: "F = 1,6 N." }],
     dipakai: [{ alat: "Solenoid valve", ket: "Elektromagnet menggeser spool katup pneumatik/hidrolik." }, { alat: "Rem motor elektromagnetik", ket: "Pada hoist dan conveyor." }, { alat: "Motor penggerak", ket: "Gaya Lorentz memutar rotor." }],
@@ -455,7 +476,7 @@ export const MODUL = [
 
   // ------------------------------------------------------------------ 10
   {
-    no: 10, slug: "10-motor-1-fasa", judul: "Motor Listrik 1 Fasa dan Aplikasinya", cpmk: [4], jenis: "modul", gambar: "assets/img/models/motor3f.png",
+    no: 10, slug: "10-motor-1-fasa", judul: "Motor Listrik 1 Fasa dan Aplikasinya", cpmk: [4], jenis: "modul", gambar: "assets/img/models/motor1f.png",
     ringkas: "Starting motor 1 fasa, kapasitor start/run, arah putaran, dan aplikasi pada pompa, fan, kompresor.",
     tujuan: ["Menjelaskan mengapa motor induksi 1 fasa memerlukan sistem starting.", "Menjelaskan fungsi kapasitor start, kapasitor run, dan saklar sentrifugal.", "Menjelaskan cara membalik arah putaran dan aplikasi motor 1 fasa pada peralatan teknik mesin."],
     pemantik: "Pompa air di bengkel hanya <b>berdengung</b> tetapi tidak berputar. Anehnya, bila porosnya diputar dengan tangan, motor langsung jalan. Komponen apa yang kemungkinan rusak?",
@@ -478,8 +499,11 @@ export const MODUL = [
         <li>Jalan tetapi cepat panas dan MCB trip → saklar sentrifugal tidak membuka (belitan bantu terus aktif) atau bantalan macet.</li>
         <li>Tidak ada respons sama sekali → suplai putus, sekring/MCB, atau belitan utama putus.</li></ul>` },
     ],
-    model: [M("motor3f", "Konstruksi motor induksi (umum)", "Model motor kapasitor 1 fasa akan ditambahkan pada tahap 2. Konstruksi stator, rotor sangkar, bantalan, dan kipas pada dasarnya sama.", [1.0, -1.4, 0.7])],
-    video: [{ judul: "Cara kerja motor kapasitor 1 fasa", cari: "cara kerja motor kapasitor 1 fasa saklar sentrifugal", ket: "Catat kapan saklar sentrifugal membuka." }, { judul: "Membalik putaran motor 1 fasa", cari: "membalik arah putaran motor 1 fasa kapasitor", ket: "Kabel mana yang ditukar?" }],
+    model: [M("motor1f", "Motor 1 fasa kapasitor start", "Klik “Saklar sentrifugal”: saat putaran naik, bobot terlempar keluar dan kontak membuka (belitan bantu terputus). Aktifkan tembus pandang.", [1.0, -1.4, 0.7])],
+    video: [
+      { yt: "KgcegVMe1-Y", judul: "Motor 1 phase dengan saklar sentrifugal", kanal: "Aroel Electric DIY", ket: "Kapan saklar sentrifugal membuka?" },
+      { yt: "ogf9gQ3btqY", judul: "Membalik putaran motor 1 phase", kanal: "Borneo Madhani Electrical", ket: "Sambungan apa yang ditukar untuk membalik putaran?" },
+    ],
     lab: [],
     contoh: [{ soal: "Studi kasus: kompresor 1 fasa di bengkel berdengung saat dinyalakan, lalu MCB trip setelah beberapa detik. Tentukan langkah pemeriksaan.", langkah: ["Matikan dan LOTO, buang muatan kapasitor sebelum disentuh.", "Periksa kapasitor start (fisik menggembung? ukur kapasitansi dengan multimeter yang memiliki fitur µF).", "Periksa saklar sentrifugal dan belitan bantu (continuity).", "Putar poros dengan tangan untuk memastikan tidak macet (bantalan, beban mekanik)."], jawab: "Kemungkinan terbesar: kapasitor start rusak; periksa juga saklar sentrifugal dan beban mekanik." }],
     dipakai: [{ alat: "Pompa air", ket: "Motor kapasitor start." }, { alat: "Kompresor kecil", ket: "Torsi start besar dibutuhkan." }, { alat: "Kipas/blower", ket: "Motor PSC atau shaded pole." }, { alat: "Bor & gerinda tangan", ket: "Motor universal." }],
@@ -496,7 +520,7 @@ export const MODUL = [
 
   // ------------------------------------------------------------------ 11
   {
-    no: 11, slug: "11-motor-3-fasa", judul: "Motor Induksi 3 Fasa", cpmk: [4], jenis: "modul", gambar: "assets/img/models/motor3f.png",
+    no: 11, slug: "11-motor-3-fasa", judul: "Motor Induksi 3 Fasa", cpmk: [4], jenis: "modul", gambar: "assets/img/models/terminal_box.png",
     ringkas: "Prinsip medan putar, terminal motor, hubungan star-delta, arah putaran, dan membaca nameplate.",
     tujuan: ["Menjelaskan prinsip medan putar dan kerja motor induksi 3 fasa.", "Menjelaskan terminal motor dan hubungan bintang (Y) dan segitiga (Δ).", "Menginterpretasikan papan nama (nameplate) motor."],
     pemantik: "Motor conveyor baru dipasang tetapi berputar <b>terbalik</b>. Teknisi hanya menukar dua kabel dan masalah selesai. Mengapa cara itu berhasil?",
@@ -519,9 +543,12 @@ export const MODUL = [
         <ul><li><b>1,5 kW</b> – daya <u>keluaran</u> mekanik pada poros.</li><li><b>6,1/3,5 A</b> – arus nominal pada hubungan Δ/Y → setelan TOR untuk Y pada 380 V ± 3,5 A.</li>
         <li><b>1420 rpm</b> – putaran nominal (n<sub>s</sub> = 1500 rpm → slip ± 5%).</li><li><b>cos φ</b> – faktor daya. <b>IP55</b> – proteksi debu &amp; semprotan air. <b>Isolasi F</b> – batas suhu belitan 155 °C. <b>S1</b> – kerja kontinu.</li></ul>` },
     ],
-    model: [M("motor3f", "Motor induksi 3 fasa", "Aktifkan “Label” dan putar model: papan nama ada di sisi depan, kotak terminal di atas (jumper bintang terpasang). Klik “Bongkar” untuk melihat rotor sangkar.", [1.0, -1.4, 0.7])],
-    video: [{ judul: "Animasi medan putar motor 3 fasa", cari: "rotating magnetic field animation 3 phase induction motor", ket: "Perhatikan bagaimana tiga gelombang membentuk medan putar." }, { judul: "Hubungan bintang dan segitiga pada terminal motor", cari: "hubungan bintang segitiga terminal motor 3 fasa", ket: "Gambar posisi jumper." }],
-    lab: [],
+    model: [M("motor3f", "Motor induksi 3 fasa", "Aktifkan “Label” dan putar model: papan nama ada di sisi depan, kotak terminal di atas (jumper bintang terpasang). Klik “Bongkar” untuk melihat rotor sangkar.", [1.0, -1.4, 0.7]), M("terminal_box", "Kotak terminal: jumper Y dan Δ", "Klik “Pasang bintang” dan “Pasang segitiga” untuk melihat posisi plat jumper.", [0.3, -1.0, 1.4])],
+    video: [
+      { yt: "Tm6O1LjMmmI", judul: "Medan putar motor induksi 3 fasa", kanal: "Hanny Tumbelaka", ket: "Bagaimana tiga arus fasa membentuk medan putar?" },
+      { yt: "1HEulU2cs-Q", judul: "Pengaruh rangkaian bintang-delta pada motor 3 fasa", kanal: "Dipo Link", ket: "Bandingkan arus dan tegangan belitan pada Y dan Δ." },
+    ],
+    lab: [{ href: "lab/terminal-box/", judul: "Terminal Box Y/Δ", ket: "Pasang jumper sesuai papan nama, lihat akibat salah sambung, balik arah putaran." }],
     contoh: [{ soal: "Motor 4 kutub, 50 Hz, putaran nominal 1420 rpm, 380 V, 3,5 A, cos φ 0,82, daya keluaran 1,5 kW. Hitung n<sub>s</sub>, slip, daya masukan, dan efisiensi.", langkah: ["n<sub>s</sub> = 120 × 50 / 4 = 1500 rpm.", "s = (1500 − 1420)/1500 = 5,3%.", "P<sub>in</sub> = √3 × V × I × cos φ = 1,732 × 380 × 3,5 × 0,82 ≈ 1.889 W.", "η = 1.500 / 1.889 ≈ 79%."], jawab: "n<sub>s</sub> = 1500 rpm; s ≈ 5,3%; P<sub>in</sub> ≈ 1,89 kW; η ≈ 79%." }],
     dipakai: [{ alat: "Conveyor", ket: "Membutuhkan forward–reverse." }, { alat: "Mesin bubut & frais", ket: "Motor spindel dan pompa coolant." }, { alat: "Pompa & kompresor industri", ket: "Motor 3 fasa daya besar." }],
     kuis: [
@@ -572,7 +599,10 @@ export const MODUL = [
       M("tor", "Thermal overload relay", "Klik “Trip”: bimetal melengkung, batang trip terdorong, bendera oranye muncul. Lalu klik “Reset”."),
       M("tombol", "Stasiun tombol tekan", "Bandingkan blok kontak NO (START, hijau) dan NC (STOP, merah) dengan tembus pandang."),
     ],
-    video: [{ judul: "Cara kerja kontaktor dan TOR", cari: "cara kerja kontaktor magnet dan thermal overload relay", ket: "Catat nomor terminal dan fungsinya." }],
+    video: [
+      { yt: "duS_viOPU2Q", judul: "Bagian-bagian dan cara kerja TOR (thermal overload relay)", kanal: "AnantaChannel", ket: "Sebutkan bagian TOR dan fungsi kontak 95-96 / 97-98." },
+      { yt: "JnUVPKnJ1Xg", judul: "Pemasangan kabel dan cara kerja TOR serta kontaktor self holding", kanal: "Java Yanto", ket: "Tunjukkan kontak self-holding pada video." },
+    ],
     lab: [{ href: "lab/dol/", judul: "Simulator DOL", ket: "Rasakan self-holding: tekan START, lepas, lalu STOP." }],
     contoh: [{ soal: "Motor 3,5 A dilindungi TOR dengan rentang 2,5–4 A. Ke mana dial disetel? Apa yang terjadi jika disetel 2,5 A?", langkah: ["Setel dial ± arus nominal: 3,5 A.", "Bila disetel 2,5 A, TOR menganggap arus normal 3,5 A sebagai beban lebih (140%).", "Akibatnya TOR akan sering trip walau motor normal (nuisance trip)."], jawab: "Setel 3,5 A; setelan terlalu rendah menyebabkan trip palsu, terlalu tinggi membuat motor tidak terlindungi." }],
     dipakai: [{ alat: "Panel mesin bubut", ket: "Kontaktor spindel dan pompa coolant." }, { alat: "Kompresor", ket: "TOR melindungi motor saat tekanan/beban berlebih." }, { alat: "Conveyor", ket: "Emergency stop di sepanjang lintasan." }],
@@ -612,7 +642,10 @@ export const MODUL = [
       { judul: "Aspek K3", html: `<div class="catatan k3"><ul><li>Pastikan PE motor dan panel tersambung.</li><li>Jangan menyetel TOR jauh di atas arus nominal hanya agar “tidak trip”.</li><li>Setelah TOR trip, <b>cari penyebabnya</b> (beban macet, bantalan, fasa hilang) sebelum reset.</li><li>Lakukan pengujian rangkaian kontrol tanpa beban motor terlebih dahulu.</li></ul></div>` },
     ],
     model: [M("panel_dol", "Panel starter DOL", "Coba klip “START motor”, “STOP motor”, “Simulasi overload”, dan “Reset TOR”. Aktifkan “Label” untuk nama komponen.", [0.35, -1.6, 0.35])],
-    video: [{ judul: "Wiring DOL starter (power & control)", cari: "rangkaian DOL starter kontaktor TOR wiring", ket: "Bandingkan dengan diagram di modul ini." }],
+    video: [
+      { yt: "FjFEPy7oZsQ", judul: "Belajar membaca wiring diagram kontrol listrik – rangkaian DOL", kanal: "JAGO LISTRIK", ket: "Cocokkan diagram di video dengan diagram modul ini." },
+      { yt: "29rrHywDc_w", judul: "Praktik rangkaian DOL motor 3 fasa menggunakan TOR", kanal: "ridwan aliwaryono (SMKN 2 Pamekasan)", ket: "Catat urutan pengawatan dan pengujian yang dilakukan." },
+    ],
     lab: [{ href: "lab/dol/", judul: "Simulator DOL", ket: "Operasikan panel, amati jalur arus pada diagram, dan uji overload." }],
     contoh: [{ soal: "Motor 3,5 A, arus start ± 6 × I<sub>n</sub>. Dilindungi MCB 3 kutub C10. Apakah MCB trip saat start?", langkah: ["Arus start ≈ 6 × 3,5 = 21 A.", "MCB kurva C: trip magnetik seketika pada 5–10 × I<sub>n</sub> = 50–100 A.", "21 A < 50 A, dan lamanya start hanya beberapa detik (belum cukup memanaskan bimetal MCB).", "Jadi MCB C10 tidak trip saat start normal."], jawab: "Tidak trip – itulah alasan memilih kurva C untuk motor." }],
     dipakai: [{ alat: "Pompa air & coolant", ket: "DOL paling umum." }, { alat: "Kompresor kecil", ket: "Dengan pressure switch seri pada rangkaian kontrol." }, { alat: "Mesin gergaji/bor duduk", ket: "Ditambah emergency stop." }],
@@ -629,7 +662,7 @@ export const MODUL = [
 
   // ------------------------------------------------------------------ 14
   {
-    no: 14, slug: "14-sequence-interlock", judul: "Sequence dan Interlocking", cpmk: [5], jenis: "modul", gambar: "assets/img/models/kontaktor.png",
+    no: 14, slug: "14-sequence-interlock", judul: "Sequence dan Interlocking", cpmk: [5], jenis: "modul", gambar: "assets/img/models/conveyor.png",
     ringkas: "Konsep sequence, electrical interlocking, forward-reverse, dan sequence dua beban/motor.",
     tujuan: ["Menjelaskan konsep sequence (urutan kerja) pada rangkaian kontrol.", "Menjelaskan electrical interlocking dan alasan keselamatannya.", "Membaca rangkaian forward–reverse dan sequence dua motor sederhana."],
     pemantik: "Pada conveyor pengangkut, mengapa conveyor <b>hilir</b> harus jalan lebih dulu sebelum conveyor hulu? Dan apa yang terjadi bila kontaktor maju dan mundur aktif bersamaan?",
@@ -655,9 +688,12 @@ export const MODUL = [
                       K2 13-14 ────┘</pre>` },
       { judul: "Pengantar timer (TDR)", html: `<p>Sequence otomatis memakai <b>timer delay relay</b>: misalnya M2 jalan otomatis 5 detik setelah M1 (timer on-delay). Materi timer akan didalami pada simulator tahap berikutnya.</p>` },
     ],
-    model: [M("kontaktor", "Kontaktor (kontak bantu untuk interlock)", "Perhatikan kontak bantu: interlock memakai kontak NC kontaktor lawannya.")],
-    video: [{ judul: "Rangkaian forward reverse dengan interlock", cari: "rangkaian forward reverse motor 3 fasa interlock kontaktor", ket: "Catat letak kontak NC interlock." }],
-    lab: [{ href: "lab/dol/", judul: "Simulator DOL", ket: "Simulator forward–reverse dan sequence dua motor hadir pada tahap 2." }],
+    model: [M("conveyor", "Conveyor dengan motor penggerak", "Klik “Maju” dan “Mundur” untuk melihat arah gerak conveyor.", [0.8, -1.4, 0.9]), M("kontaktor", "Kontaktor (kontak bantu untuk interlock)", "Interlock memakai kontak NC kontaktor lawannya.")],
+    video: [
+      { yt: "2Py3-ZdK_dI", judul: "Praktik rangkaian kontrol motor CW/CCW (forward–reverse) interlock", kanal: "MTech Basic", ket: "Tunjukkan letak kontak interlock NC." },
+      { yt: "RubOzvpbFng", judul: "Simulasi 2 motor bekerja berurutan (1-2-2-1)", kanal: "mas hud", ket: "Kontak apa yang membuat M2 hanya bisa jalan setelah M1?" },
+    ],
+    lab: [{ href: "lab/forward-reverse/", judul: "Forward–Reverse & Sequence", ket: "Interlock, hubung singkat bila interlock dilepas, dan sequence dua motor." }],
     contoh: [{ soal: "Pada rangkaian forward–reverse dengan interlock, motor sedang berputar maju. Operator langsung menekan tombol MUNDUR. Apa yang terjadi?", langkah: ["K1 aktif → kontak NC K1 (21–22) di rangkaian K2 terbuka.", "Tombol MUNDUR ditekan, tetapi kumparan K2 tidak mendapat arus karena terhalang NC K1.", "Motor tetap berputar maju. Operator harus menekan STOP lebih dulu, menunggu motor berhenti, lalu menekan MUNDUR."], jawab: "Tidak terjadi apa-apa (aman) – interlock mencegah hubung singkat." }],
     dipakai: [{ alat: "Conveyor", ket: "Forward–reverse dan sequence antarconveyor." }, { alat: "Hoist/crane", ket: "Naik–turun dengan interlock." }, { alat: "Mesin dengan pelumasan", ket: "Pompa pelumas harus jalan sebelum spindel." }],
     kuis: [
@@ -695,11 +731,14 @@ export const MODUL = [
       { judul: "Teknik pengukuran tegangan bertahap", html: `
         <p>Dengan probe hitam di N (rangkaian kontrol 220 V), pindahkan probe merah dari titik ke titik mengikuti jalur arus: setelah F2 → setelah 95–96 → setelah STOP → setelah START (saat ditekan) → A1. Titik pertama yang <b>tidak</b> menunjukkan 220 V berarti gangguan terletak di antara titik itu dan titik sebelumnya.</p>
         <div class="catatan k3"><p>Pengukuran bertegangan hanya boleh dilakukan oleh orang yang kompeten, dengan APD dan alat ukur berkategori sesuai. Bila ragu, matikan dan gunakan uji continuity.</p></div>` },
-      { judul: "PBL – modul kelompok", html: `<p>Setiap kelompok menyelesaikan dan mempresentasikan modul bertema Listrik dan Elektronika Dasar. Panduan, jadwal, dan rubrik ada di halaman <a data-href="pbl/">PBL</a>.</p>` },
+      { judul: "PBL – modul kelompok", html: `<p>Setiap kelompok menyelesaikan dan mempresentasikan modul bertema Listrik dan Elektronika Dasar. Informasi PBL akan diumumkan dosen pada halaman <a data-href="pbl/">PBL</a>.</p>` },
     ],
     model: [M("panel_dol", "Panel DOL – latihan analisis", "Gunakan label komponen untuk mengikuti jalur arus saat menganalisis gangguan.", [0.35, -1.6, 0.35])],
-    video: [{ judul: "Troubleshooting rangkaian kontrol motor", cari: "troubleshooting motor control circuit contactor multimeter", ket: "Catat urutan titik ukur yang dipakai teknisi." }],
-    lab: [{ href: "lab/dol/", judul: "Simulator DOL", ket: "Pelajari perilaku normal sebelum mencari gangguan." }, { href: "lab/multimeter/", judul: "Multimeter Virtual", ket: "Latihan ukur aman dan mencari kabel putus." }],
+    video: [
+      { yt: "bnV1HqGIG_U", judul: "Motor won’t start? Troubleshoot the control schematic (bahasa Inggris)", kanal: "Factory Breakdown", ket: "Catat urutan titik ukur yang dipakai." },
+      { yt: "JlENoVLt2us", judul: "Check contactor and overload relay with multimeter (bahasa Inggris)", kanal: "The Electrical Guy", ket: "Bagaimana menguji kumparan dan kontak NO/NC?" },
+    ],
+    lab: [{ href: "lab/dol/", judul: "Simulator DOL", ket: "Pelajari perilaku normal sebelum mencari gangguan." }, { href: "lab/forward-reverse/", judul: "Forward–Reverse & Sequence", ket: "Analisis gangguan pada rangkaian interlock." }, { href: "lab/multimeter/", judul: "Multimeter Virtual", ket: "Latihan ukur aman dan mencari kabel putus." }],
     contoh: [{ soal: "Gejala: F2 ON, H2 padam, START ditekan tetapi K1 tidak menarik. Pengukuran ke N: setelah F2 = 220 V, setelah 95–96 = 220 V, setelah STOP = 0 V. Di mana gangguannya?", langkah: ["Tegangan ada sebelum STOP dan hilang setelah STOP.", "Gangguan berada pada tombol STOP (kontak NC tidak menutup) atau kabel di terminalnya.", "Matikan, LOTO, uji continuity kontak STOP. Bila terbuka → ganti blok kontak."], jawab: "Kontak STOP (NC) terbuka/rusak atau kabelnya lepas." }],
     dipakai: [{ alat: "Perawatan mesin produksi", ket: "Mengurangi waktu henti (downtime)." }, { alat: "Laporan perbaikan", ket: "Dokumentasi gejala-penyebab-tindakan." }, { alat: "PBL", ket: "Penyusunan modul dan presentasi kelompok." }],
     kuis: [

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kode Warna Resistor | Lab Listrik Virtual</title>
+<meta name="description" content="Membaca dan menentukan kode warna resistor 4 dan 5 gelang, dengan mode latihan.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="importmap">{"imports":{"three":"../../assets/vendor/three/three.module.js","three/addons/":"../../assets/vendor/three/addons/"}}</script>
+<script type="module" src="../../assets/js/site.js"></script>
+<script type="module" src="../../assets/js/sim-resistor.js"></script>
+</head>
+<body data-root="../../">
+<main class="wadah">
+  <nav class="remah" aria-label="Remah roti"><a href="../../">Beranda</a> › <a href="../">Lab Virtual</a> › <span aria-current="page">Kode Warna Resistor</span></nav>
+  <h1>Kode Warna Resistor</h1>
+  <p>Baca nilai resistor dari gelang warnanya, atau sebaliknya cari gelang warna dari suatu nilai. Terkait <a href="../../modul/07-elektronika-dasar/">Pertemuan 7</a>.</p>
+  <div class="pilihan" id="pilihGelang" style="margin-bottom:14px"><button type="button" class="aktif" data-g="4">4 gelang</button><button type="button" data-g="5">5 gelang</button></div>
+  <div class="grid grid-2">
+    <section class="kartu">
+      <h2 style="margin-top:0">Warna → nilai</h2>
+      <svg id="resistor" viewBox="0 0 360 120" class="svg-rangkaian" role="img" aria-label="Resistor"></svg>
+      <p id="urutan" class="keterangan-3d"></p>
+      <p class="catatan" id="hasil"></p>
+      <div id="gelangPilih"></div>
+    </section>
+    <section class="panel-kontrol">
+      <div class="kartu">
+        <h2 style="margin-top:0">Nilai → warna</h2>
+        <label for="inNilai">Nilai resistor (contoh: 220, 4.7k, 1M)</label>
+        <input id="inNilai" type="text" inputmode="decimal" style="display:block;width:100%;padding:10px;border-radius:10px;border:1px solid #d9e0e8;font:inherit;margin:6px 0 10px">
+        <svg id="resistor2" viewBox="0 0 360 120" class="svg-rangkaian" role="img" aria-label="Resistor hasil"></svg>
+        <p id="hasil2" class="catatan"></p>
+      </div>
+      <div class="kartu">
+        <h2 style="margin-top:0">Latihan <span id="skorLatihan" class="lencana">0/0</span></h2>
+        <svg id="resistor3" viewBox="0 0 360 120" class="svg-rangkaian" role="img" aria-label="Resistor soal"></svg>
+        <p><label for="jawab">Berapa nilainya?</label> <input id="jawab" type="text" placeholder="mis. 4.7k" style="padding:8px;border-radius:8px;border:1px solid #d9e0e8;font:inherit;width:140px">
+          <button id="btnCek" type="button" class="btn kecil">Periksa</button> <button id="btnSoal" type="button" class="btn kecil garis">Soal lain</button></p>
+        <p id="umpan"></p>
+      </div>
+    </section>
+  </div>
+</main>
+</body>
+</html>

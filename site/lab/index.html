@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lab Virtual | Lab Listrik Virtual</title>
-<meta name="description" content="Kumpulan simulator listrik: Hukum Ohm, Multimeter Virtual, Simulator DOL.">
+<meta name="description" content="Kumpulan simulator listrik: Hukum Ohm, rangkaian seri-paralel, osiloskop AC, multimeter, wiring lampu, kode warna resistor, terminal box, DOL, forward-reverse.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
 <link rel="stylesheet" href="../assets/css/style.css">
 <script type="module" src="../assets/js/site.js"></script>
@@ -15,7 +15,7 @@
   <h1>Lab Virtual</h1>
   <p>Simulator pengganti praktik terbatas. Setiap simulator berisi petunjuk, panel nilai, dan tantangan kecil yang mencentang otomatis saat berhasil.</p>
 
-  <h2>Tersedia</h2>
+  <h2>Tahap 1</h2>
   <div class="grid grid-3">
     <a class="kartu kartu-modul" href="ohm/">
       <div class="gambar"><span class="nomor" style="font-size:2.4rem">V = I·R</span></div>
@@ -31,15 +31,38 @@
     </a>
   </div>
 
-  <h2>Segera hadir (tahap 2 & 3)</h2>
+  <h2>Tahap 2</h2>
+  <div class="grid grid-3">
+    <a class="kartu kartu-modul" href="rangkaian/">
+      <div class="gambar"><span class="nomor" style="font-size:2rem">L1 · L2 · L3</span></div>
+      <div class="isi"><span class="lencana">P3</span><h3>Rangkaian Seri–Paralel</h3><p>Tiga lampu seri, paralel, kombinasi. Lepas lampu, baca V dan I tiap lampu, cek Hukum Kirchhoff.</p><span class="lencana hijau">Mudah</span></div>
+    </a>
+    <a class="kartu kartu-modul" href="osiloskop/">
+      <div class="gambar"><span class="nomor" style="font-size:2rem">∿ 3~</span></div>
+      <div class="isi"><span class="lencana">P5</span><h3>Osiloskop AC</h3><p>Gelombang 1 & 3 fasa, V puncak vs V rms, periode, skala V/div & ms/div, diagram fasor.</p><span class="lencana hijau">Mudah</span></div>
+    </a>
+    <a class="kartu kartu-modul" href="wiring-lampu/">
+      <div class="gambar"><img src="../assets/img/models/instalasi_lampu.png" alt="" loading="lazy"></div>
+      <div class="isi"><span class="lencana">P6</span><h3>Wiring Instalasi Lampu</h3><p>Tarik kabel MCB → sakelar → lampu (tunggal & tukar). Pemeriksaan otomatis: fasa, PE, warna, hubung singkat.</p><span class="lencana aksen">Sedang</span></div>
+    </a>
+    <a class="kartu kartu-modul" href="resistor/">
+      <div class="gambar"><img src="../assets/img/models/elektronika.png" alt="" loading="lazy"></div>
+      <div class="isi"><span class="lencana">P7</span><h3>Kode Warna Resistor</h3><p>Warna ↔ nilai untuk 4 & 5 gelang, lengkap dengan mode latihan.</p><span class="lencana hijau">Mudah</span></div>
+    </a>
+    <a class="kartu kartu-modul" href="terminal-box/">
+      <div class="gambar"><img src="../assets/img/models/terminal_box.png" alt="" loading="lazy"></div>
+      <div class="isi"><span class="lencana">P11</span><h3>Terminal Box Y/Δ</h3><p>Pasang jumper sesuai papan nama, lihat akibat salah sambung, balik arah putaran dengan tukar fasa.</p><span class="lencana aksen">Sedang</span></div>
+    </a>
+    <a class="kartu kartu-modul" href="forward-reverse/">
+      <div class="gambar"><img src="../assets/img/models/conveyor.png" alt="" loading="lazy"></div>
+      <div class="isi"><span class="lencana">P14</span><h3>Forward–Reverse & Sequence</h3><p>Conveyor 3D, interlock (dan bahaya tanpa interlock), sequence dua motor.</p><span class="lencana aksen">Sedang</span></div>
+    </a>
+  </div>
+
+  <h2>Segera hadir (tahap 3)</h2>
   <div class="grid grid-4">
-    <div class="kartu"><span class="lencana abu">Tahap 2</span><h3>Rangkaian Seri–Paralel</h3><p>Susun resistor/lampu, ukur tiap titik.</p></div>
-    <div class="kartu"><span class="lencana abu">Tahap 2</span><h3>Osiloskop AC</h3><p>Frekuensi, V puncak, V rms.</p></div>
-    <div class="kartu"><span class="lencana abu">Tahap 2</span><h3>Wiring Lampu</h3><p>Tarik kabel MCB → sakelar → lampu.</p></div>
-    <div class="kartu"><span class="lencana abu">Tahap 2</span><h3>Kode Warna Resistor</h3><p>Warna ↔ nilai, dua arah.</p></div>
-    <div class="kartu"><span class="lencana abu">Tahap 2</span><h3>Terminal Box Y/Δ</h3><p>Pasang jumper bintang/segitiga.</p></div>
-    <div class="kartu"><span class="lencana abu">Tahap 2</span><h3>Forward–Reverse</h3><p>Interlock & sequence dua motor.</p></div>
-    <div class="kartu"><span class="lencana abu">Tahap 3</span><h3>Mode Teknisi</h3><p>Gangguan acak + multimeter virtual.</p></div>
+    <div class="kartu"><span class="lencana abu">Tahap 3</span><h3>Mode Teknisi</h3><p>Gangguan acak pada panel + multimeter virtual untuk troubleshooting.</p></div>
+    <div class="kartu"><span class="lencana abu">Tahap 3</span><h3>Bank Soal Ujian</h3><p>Mode ujian berwaktu untuk UTS/UAS.</p></div>
   </div>
 </main>
 </body>
