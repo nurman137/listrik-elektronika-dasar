@@ -31,10 +31,14 @@ export const NAMA_KLIP = {
   maju: "Maju",
   mundur: "Mundur",
   rahang_buka: "Buka rahang",
+  putar: "Putar",
+  pompa_jalan: "Jalankan pompa",
+  bahaya_highlight: "Sorot bahaya",
 };
 const KLIP_LOOP = new Set(["rotor_putar"]);
 // klip yang diputar sekali lalu kembali sendiri ke awal
-const KLIP_SEKALI = new Set(["tekan_start", "tekan_stop", "tekan_estop", "selektor_putar", "start", "stop", "overload_trip", "reset_tor", "trip", "reset", "saklar_sentrifugal", "maju", "mundur", "rahang_buka"]);
+const KLIP_SEKALI = new Set(["tekan_start", "tekan_stop", "tekan_estop", "selektor_putar", "start", "stop", "overload_trip", "reset_tor", "trip", "reset", "saklar_sentrifugal", "maju", "mundur", "rahang_buka", "pompa_jalan", "bahaya_highlight"]);
+KLIP_LOOP.add("putar");
 
 function webglAda() {
   try {

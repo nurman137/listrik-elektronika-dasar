@@ -20,11 +20,13 @@ OUT_IMG = os.path.join(ROOT, "site", "assets", "img", "models")
 OUT_BLEND = os.path.join(HERE, "blend")
 
 MODELS = ["multimeter", "kontaktor", "tor", "tombol", "mcb", "motor3f", "panel_dol",
-          "motor1f", "terminal_box", "instalasi_lampu", "relay", "conveyor", "tang_ampere", "elektronika"]
+          "motor1f", "terminal_box", "instalasi_lampu", "relay", "conveyor", "tang_ampere", "elektronika",
+          "bengkel", "motor_dc", "pompa"]
 # arah kamera poster per model (x, y, z)
 VIEWS = {"motor3f": (1.0, -1.4, 0.7), "motor1f": (1.0, -1.4, 0.7), "panel_dol": (0.35, -1.6, 0.35), "multimeter": (0.6, -1.6, 0.6),
          "terminal_box": (0.3, -1.0, 1.4), "instalasi_lampu": (0.25, -1.6, 0.35), "conveyor": (0.8, -1.4, 0.9),
-         "elektronika": (0.4, -1.2, 1.1), "relay": (0.8, -1.4, 0.7)}
+         "elektronika": (0.4, -1.2, 1.1), "relay": (0.8, -1.4, 0.7),
+         "bengkel": (0.5, -1.4, 0.9), "motor_dc": (0.6, -1.4, 0.9), "pompa": (0.8, -1.4, 0.7)}
 
 
 def build(name, render=True):

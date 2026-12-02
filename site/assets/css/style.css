@@ -348,3 +348,14 @@ dialog.galeri .viewer3d { height: min(70vh, 560px); }
 .yt-muka { background: #000 center / cover no-repeat; cursor: pointer; position: relative; }
 .yt-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 64px; height: 44px; border-radius: 12px; background: rgba(200, 32, 42, .92); color: #fff; font-size: 22px; display: grid; place-items: center; }
 .yt-muka:hover .yt-play { background: #c8202a; }
+
+/* mode ujian */
+.input { display: block; width: 100%; padding: 9px 10px; border-radius: 8px; border: 1px solid var(--garis); font: inherit; margin-top: 4px; background: #fff; }
+form label { font-weight: 600; font-size: .92rem; }
+.ujian-atas { position: sticky; top: 64px; z-index: 5; display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap;
+  background: #fff; border: 1px solid var(--garis); border-radius: 10px; padding: 10px 14px; box-shadow: var(--bayang); }
+@media print {
+  body.cetak-ujian .kepala, body.cetak-ujian .kaki, body.cetak-ujian .remah, body.cetak-ujian main > h1, body.cetak-ujian main > p,
+  body.cetak-ujian main > .grid, body.cetak-ujian .tanpa-cetak, body.cetak-ujian #ujian > h2 { display: none !important; }
+  body.cetak-ujian #ujian { border: 0; box-shadow: none; }
+}

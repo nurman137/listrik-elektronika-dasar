@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mode Teknisi – Troubleshooting | Lab Listrik Virtual</title>
+<meta name="description" content="Mode Teknisi: cari gangguan acak pada starter DOL dengan pengukuran tegangan dan continuity.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="importmap">{"imports":{"three":"../../assets/vendor/three/three.module.js","three/addons/":"../../assets/vendor/three/addons/"}}</script>
+<script type="module" src="../../assets/js/site.js"></script>
+<script type="module" src="../../assets/js/sim-teknisi.js"></script>
+</head>
+<body data-root="../../">
+<main class="wadah">
+  <nav class="remah" aria-label="Remah roti"><a href="../../">Beranda</a> › <a href="../">Lab Virtual</a> › <span aria-current="page">Mode Teknisi</span></nav>
+  <h1>Mode Teknisi – Troubleshooting DOL</h1>
+  <p>Setiap kasus berisi <b>satu gangguan acak</b> pada starter DOL. Amati gejala, ukur tegangan (panel ON) atau resistansi/continuity (panel OFF), lalu tentukan diagnosis. Skor berkurang bila menebak salah, mengukur Ω saat panel bertegangan, atau terlalu banyak pengukuran. Terkait <a href="../../modul/15-troubleshooting-pbl/">Pertemuan 15</a>.</p>
+  <div class="lab-tata">
+    <div>
+      <section class="kartu"><h2 style="margin-top:0">Rangkaian kontrol (220 V)</h2><svg class="diagram" viewBox="0 0 600 290" role="group" aria-label="Rangkaian kontrol DOL dengan titik uji">
+<line x1="30" y1="30" x2="30" y2="270" stroke="#b91c1c" stroke-width="3"/><line x1="570" y1="30" x2="570" y2="270" stroke="#1f64c8" stroke-width="3"/>
+<path stroke="#8a94a3" stroke-width="2.2" fill="none" d="M30,70 H60 M100,70 H130 M170,70 H200 M240,70 H270 M310,70 H360 M400,70 H570 M255,70 V115 H270 M310,115 H330 V70 M340,70 V170 H384 M416,170 H570 M115,70 V240 H130 M170,240 H384 M416,240 H570"/>
+<circle cx="60" cy="70" r="3"/><circle cx="100" cy="70" r="3"/><line x1="60" y1="70" x2="98" y2="70" stroke="#1b2430" stroke-width="2.4"/><text x="60" y="104" class="label-kecil">F2</text><circle cx="130" cy="70" r="3"/><circle cx="170" cy="70" r="3"/><line x1="168" y1="60" x2="168" y2="70" stroke="#1b2430" stroke-width="2"/><line x1="130" y1="70" x2="168" y2="70" stroke="#1b2430" stroke-width="2.4"/><text x="130" y="48" class="label-kecil">F3 95-96</text><circle cx="200" cy="70" r="3"/><circle cx="240" cy="70" r="3"/><line x1="238" y1="60" x2="238" y2="70" stroke="#1b2430" stroke-width="2"/><line x1="200" y1="70" x2="238" y2="70" stroke="#1b2430" stroke-width="2.4"/><text x="200" y="48" class="label-kecil">S1 STOP</text><circle cx="270" cy="70" r="3"/><circle cx="310" cy="70" r="3"/><line x1="270" y1="70" x2="308" y2="56" stroke="#1b2430" stroke-width="2.4"/><text x="270" y="48" class="label-kecil">S2 START</text><circle cx="270" cy="115" r="3"/><circle cx="310" cy="115" r="3"/><line x1="270" y1="115" x2="308" y2="101" stroke="#1b2430" stroke-width="2.4"/><text x="270" y="141" class="label-kecil">K1 13-14</text><circle cx="130" cy="240" r="3"/><circle cx="170" cy="240" r="3"/><line x1="130" y1="240" x2="168" y2="226" stroke="#1b2430" stroke-width="2.4"/><text x="130" y="266" class="label-kecil">F3 97-98</text>
+<rect x="360" y="58" width="40" height="24" rx="3" class="komp"/><text x="370" y="75" font-weight="700">K1</text>
+<circle cx="400" cy="170" r="16" class="komp"/><line x1="389" y1="159" x2="411" y2="181" stroke="#1b2430"/><line x1="411" y1="159" x2="389" y2="181" stroke="#1b2430"/><text x="380" y="200" class="label-kecil">H1 JALAN</text>
+<circle cx="400" cy="240" r="16" class="komp"/><line x1="389" y1="229" x2="411" y2="251" stroke="#1b2430"/><line x1="411" y1="229" x2="389" y2="251" stroke="#1b2430"/><text x="376" y="272" class="label-kecil">H2 OVERLOAD</text>
+<circle class="titik tp" data-tp="L" cx="42" cy="70" r="10"/><text x="36" y="56" class="label-kecil" style="font-weight:700;fill:#0b3c6f">L</text><circle class="titik tp" data-tp="c1" cx="115" cy="70" r="10"/><text x="103" y="56" class="label-kecil" style="font-weight:700;fill:#0b3c6f">TP1</text><circle class="titik tp" data-tp="c2" cx="185" cy="70" r="10"/><text x="173" y="56" class="label-kecil" style="font-weight:700;fill:#0b3c6f">TP2</text><circle class="titik tp" data-tp="c3" cx="255" cy="70" r="10"/><text x="243" y="56" class="label-kecil" style="font-weight:700;fill:#0b3c6f">TP3</text><circle class="titik tp" data-tp="A1" cx="340" cy="70" r="10"/><text x="332" y="56" class="label-kecil" style="font-weight:700;fill:#0b3c6f">A1</text><circle class="titik tp" data-tp="A2" cx="420" cy="70" r="10"/><text x="414" y="56" class="label-kecil" style="font-weight:700;fill:#0b3c6f">A2</text><circle class="titik tp" data-tp="N" cx="555" cy="70" r="10"/><text x="551" y="56" class="label-kecil" style="font-weight:700;fill:#0b3c6f">N</text><circle class="titik tp" data-tp="h2" cx="180" cy="240" r="10"/><text x="172" y="264" class="label-kecil" style="font-weight:700;fill:#0b3c6f">TP4</text>
+</svg></section>
+      <section class="kartu" style="margin-top:14px"><h2 style="margin-top:0">Rangkaian daya (380 V)</h2><svg class="diagram" viewBox="0 0 420 310" role="group" aria-label="Rangkaian daya DOL dengan titik uji">
+<path stroke="#8a94a3" stroke-width="2.2" fill="none" d="M120,30 V40 M200,30 V40 M280,30 V40 M120,70 V100 M200,70 V100 M280,70 V100 M120,130 V160 M200,130 V160 M280,130 V160 M120,186 V215 M200,186 V215 M280,186 V215 M120,215 V240 L180,262 M200,215 V240 M280,215 V240 L220,262"/>
+<circle cx="120" cy="40" r="3"/><circle cx="120" cy="70" r="3"/><line x1="120" y1="40" x2="130" y2="67" stroke="#1b2430" stroke-width="2.4"/><circle cx="200" cy="40" r="3"/><circle cx="200" cy="70" r="3"/><line x1="200" y1="40" x2="210" y2="67" stroke="#1b2430" stroke-width="2.4"/><circle cx="280" cy="40" r="3"/><circle cx="280" cy="70" r="3"/><line x1="280" y1="40" x2="290" y2="67" stroke="#1b2430" stroke-width="2.4"/><line x1="105" y1="55" x2="300" y2="55" stroke="#4a5566" stroke-dasharray="4 3"/><text x="310" y="60" font-weight="700">Q1</text>
+<circle cx="120" cy="100" r="3"/><circle cx="120" cy="130" r="3"/><line x1="120" y1="100" x2="130" y2="127" stroke="#1b2430" stroke-width="2.4"/><circle cx="200" cy="100" r="3"/><circle cx="200" cy="130" r="3"/><line x1="200" y1="100" x2="210" y2="127" stroke="#1b2430" stroke-width="2.4"/><circle cx="280" cy="100" r="3"/><circle cx="280" cy="130" r="3"/><line x1="280" y1="100" x2="290" y2="127" stroke="#1b2430" stroke-width="2.4"/><text x="310" y="120" font-weight="700">K1</text>
+<rect class="komp" x="113" y="160" width="14" height="26"/><rect class="komp" x="193" y="160" width="14" height="26"/><rect class="komp" x="273" y="160" width="14" height="26"/><text x="310" y="178" font-weight="700">F3</text>
+<circle class="komp motor" cx="200" cy="275" r="26"/><text x="186" y="281" font-weight="700">M 3~</text>
+<circle class="titik tp" data-tp="L1" cx="120" cy="22" r="10"/><text x="130" y="26" class="label-kecil" style="font-weight:700;fill:#0b3c6f">L1</text><circle class="titik tp" data-tp="L2" cx="200" cy="22" r="10"/><text x="210" y="26" class="label-kecil" style="font-weight:700;fill:#0b3c6f">L2</text><circle class="titik tp" data-tp="L3" cx="280" cy="22" r="10"/><text x="290" y="26" class="label-kecil" style="font-weight:700;fill:#0b3c6f">L3</text>
+<circle class="titik tp" data-tp="q1" cx="120" cy="85" r="10"/><text x="76" y="89" class="label-kecil" style="font-weight:700;fill:#0b3c6f">Q1.2</text><circle class="titik tp" data-tp="q2" cx="200" cy="85" r="10"/><text x="200" y="85" class="label-kecil" style="font-weight:700;fill:#0b3c6f"></text><circle class="titik tp" data-tp="q3" cx="280" cy="85" r="10"/><text x="280" y="85" class="label-kecil" style="font-weight:700;fill:#0b3c6f"></text>
+<circle class="titik tp" data-tp="t1" cx="120" cy="145" r="10"/><text x="76" y="149" class="label-kecil" style="font-weight:700;fill:#0b3c6f">K1.T</text><circle class="titik tp" data-tp="t2" cx="200" cy="145" r="10"/><text x="200" y="145" class="label-kecil" style="font-weight:700;fill:#0b3c6f"></text><circle class="titik tp" data-tp="t3" cx="280" cy="145" r="10"/><text x="280" y="145" class="label-kecil" style="font-weight:700;fill:#0b3c6f"></text>
+<circle class="titik tp" data-tp="u" cx="120" cy="215" r="10"/><text x="90" y="219" class="label-kecil" style="font-weight:700;fill:#0b3c6f">U1</text><circle class="titik tp" data-tp="v" cx="200" cy="215" r="10"/><text x="210" y="219" class="label-kecil" style="font-weight:700;fill:#0b3c6f">V1</text><circle class="titik tp" data-tp="w" cx="280" cy="215" r="10"/><text x="290" y="219" class="label-kecil" style="font-weight:700;fill:#0b3c6f">W1</text>
+</svg></section>
+    </div>
+    <div class="panel-kontrol">
+      <div class="kartu">
+        <div class="pilihan" style="align-items:center"><button id="btnIso" type="button" class="saklar" aria-pressed="false"><i></i> Isolator utama</button>
+          <button id="btnStartT" type="button" class="tbl-fisik hijau" style="width:64px;height:64px">START</button>
+          <button id="btnStopT" type="button" class="tbl-fisik merah" style="width:64px;height:64px">STOP</button></div>
+        <p class="keterangan-3d" style="margin-bottom:0">START/STOP bekerja selama ditahan.</p>
+      </div>
+      <div class="status-grid">
+        <div id="gIso"><span>Panel</span><b>–</b></div><div id="gK1"><span>Kontaktor K1</span><b>–</b></div><div id="gM"><span>Motor</span><b>–</b></div>
+        <div id="gH1"><span>H1 JALAN</span><b>–</b></div><div id="gH2"><span>H2 OVERLOAD</span><b>–</b></div>
+      </div>
+      <div class="kartu">
+        <p style="margin-top:0"><b>Multimeter</b> – klik dua titik uji (TP) pada diagram</p>
+        <div class="pilihan" id="pilihModeT"><button type="button" data-m="V">V~ tegangan</button><button type="button" data-m="R">Ω / continuity</button></div>
+        <div class="pilihan" id="pilihProbeT" style="margin-top:8px"><button type="button" data-p="merah">● Probe merah</button><button type="button" data-p="hitam">● Probe hitam</button><button type="button" id="btnLepasT">Lepas probe</button></div>
+        <div class="lcd" style="margin-top:10px"><small id="lcdSatuan"></small><span id="lcdTeks"></span></div>
+        <p id="infoProbe" class="keterangan-3d"></p><p id="catatan" class="keterangan-3d" style="color:#9b1c1c"></p>
+      </div>
+      <div class="kartu">
+        <p style="margin-top:0"><b>Diagnosis</b></p>
+        <select id="diagnosa" style="width:100%;padding:8px;border-radius:8px;border:1px solid #d9e0e8;font:inherit"></select>
+        <p><button id="btnDiag" type="button" class="btn">Ajukan diagnosis</button> <button id="btnKasus" type="button" class="btn kecil garis">Kasus baru</button></p>
+        <p id="hasilDiag"></p>
+        <p class="keterangan-3d">Tingkat: <select id="tingkat"><option value="1">1 – mudah</option><option value="2">2 – sedang</option><option value="3" selected>3 – semua gangguan</option></select>
+          · Kasus <b id="nKasus">0</b> · Pengukuran <b id="nUkur">0</b> · Total skor <b id="nSkor">0</b></p>
+      </div>
+    </div>
+  </div>
+  <section class="kartu" style="margin-top:18px"><h2 style="margin-top:0">Catatan pemeriksaan</h2><div id="log" class="log" aria-live="polite"></div>
+    <p class="keterangan-3d">Tips: dengan panel ON, letakkan probe hitam di N lalu pindahkan probe merah mengikuti jalur arus (L → TP1 → TP2 → TP3 → A1). Titik pertama yang tidak bertegangan menunjukkan lokasi gangguan.</p></section>
+</main>
+</body>
+</html>

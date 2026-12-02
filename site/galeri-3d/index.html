@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Galeri 3D | Lab Listrik Virtual</title>
-<meta name="description" content="Galeri 14 model 3D komponen listrik buatan Blender.">
+<meta name="description" content="Galeri 17 model 3D komponen listrik buatan Blender, dapat dilihat dalam AR di HP.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
 <link rel="stylesheet" href="../assets/css/style.css">
 <script type="importmap">{"imports":{"three":"../assets/vendor/three/three.module.js","three/addons/":"../assets/vendor/three/addons/"}}</script>
@@ -27,6 +27,9 @@
     { id: "motor1f", judul: "Motor 1 fasa kapasitor start", ket: "Kapasitor start, belitan bantu, saklar sentrifugal. Animasi: putar rotor, saklar sentrifugal, bongkar.", modul: "10-motor-1-fasa", view: [1.0, -1.4, 0.7] },
     { id: "terminal_box", judul: "Kotak terminal Y/Δ", ket: "Terminal U1 V1 W1 / W2 U2 V2, plat jumper bintang & segitiga. Animasi: pasang Y, pasang Δ.", modul: "11-motor-3-fasa", view: [0.3, -1.0, 1.4] },
     { id: "conveyor", judul: "Belt conveyor", ket: "Sabuk, roller, motor penggerak. Animasi: maju, mundur.", modul: "14-sequence-interlock", view: [0.8, -1.4, 0.9] },
+    { id: "motor_dc", judul: "Motor DC sederhana", ket: "Magnet U–S, kumparan jangkar, komutator belah, sikat, baterai. Animasi: putar.", modul: "09-elektromagnetisme", view: [0.6, -1.4, 0.9] },
+    { id: "pompa", judul: "Pompa air sentrifugal", ket: "Motor 1 fasa + rumah pompa, impeler, pipa isap/tekan. Animasi: pompa jalan.", modul: "10-motor-1-fasa", view: [0.8, -1.4, 0.7] },
+    { id: "bengkel", judul: "Bengkel mini (K3)", ket: "Ruang bengkel dengan 8 sumber bahaya listrik – mainkan “Temukan Bahayanya” di Lab Virtual.", modul: "01-k3-kelistrikan", view: [0.5, -1.4, 0.9] },
   ];
   const grid = document.getElementById("grid");
   const dlg = document.getElementById("dlg");
@@ -37,6 +40,8 @@
       h("div", { class: "isi" }, h("h3", {}, m.judul), h("p", {}, m.ket), h("span", { class: "lencana" }, "Buka 3D →"))));
   }
   function buka(m) {
+    modelAktif = m;
+    dlg.querySelector(".info-ar").textContent = "";
     dlg.querySelector("h2").textContent = m.judul;
     dlg.querySelector(".ket").textContent = m.ket;
     dlg.querySelector(".ke-modul").href = url(`modul/${m.modul}/`);
@@ -47,6 +52,31 @@
     dlg.showModal();
     viewer = new Viewer3D(el, { src: `assets/models/${m.id}.glb`, poster: `assets/img/models/${m.id}.png`, judul: m.judul, lazy: false, view: m.view });
   }
+  // ---------- AR (model-viewer dimuat hanya saat diperlukan) ----------
+  let modelAktif = null;
+  async function bukaAR() {
+    const info = dlg.querySelector(".info-ar");
+    info.textContent = "Menyiapkan AR…";
+    try {
+      await import("../assets/vendor/model-viewer/model-viewer.min.js");
+      let mv = document.getElementById("mvAR");
+      if (!mv) {
+        mv = document.createElement("model-viewer");
+        mv.id = "mvAR";
+        for (const [k, v] of Object.entries({ ar: "", "ar-modes": "webxr scene-viewer quick-look", "ar-scale": "auto", loading: "eager", "ar-placement": "floor" })) mv.setAttribute(k, v);
+        mv.style.cssText = "position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:0;pointer-events:none";
+        document.body.append(mv);
+      }
+      const src = new URL(url(`assets/models/${modelAktif.id}.glb`), location.href).href;
+      if (mv.src !== src) {
+        mv.src = src;
+        await new Promise((res) => { mv.addEventListener("load", res, { once: true }); setTimeout(res, 8000); });
+      }
+      if (mv.canActivateAR) { info.textContent = "Arahkan kamera ke lantai/meja, lalu ketuk untuk menempatkan model (ukuran sebenarnya)."; mv.activateAR(); }
+      else info.textContent = "AR hanya tersedia di HP/tablet Android (ARCore) atau iPhone/iPad. Buka halaman Galeri 3D ini di HP lalu tekan tombol AR.";
+    } catch (e) { console.error(e); info.textContent = "AR gagal dimuat pada perangkat ini."; }
+  }
+  dlg.querySelector(".btn-ar").addEventListener("click", bukaAR);
   dlg.addEventListener("close", () => {
     viewer?.renderer?.setAnimationLoop(null);
     viewer?.renderer?.dispose();
@@ -58,14 +88,15 @@
 <main class="wadah">
   <nav class="remah" aria-label="Remah roti"><a href="../">Beranda</a> › <span aria-current="page">Galeri 3D</span></nav>
   <h1>Galeri 3D</h1>
-  <p>Semua model dibuat di Blender (skrip sumber ada di <code>assets-src/blender/</code>) lalu diekspor ke glTF. Klik sebuah model untuk memutar, membongkar, melihat label bagian, dan mode tembus pandang.</p>
+  <p>Semua model dibuat di Blender (skrip sumber ada di <code>assets-src/blender/</code>) lalu diekspor ke glTF. Klik sebuah model untuk memutar, membongkar, melihat label bagian, dan mode tembus pandang. Di HP, tekan <b>📱 Lihat di AR</b> untuk menempatkan model berukuran sebenarnya di meja atau lantai.</p>
   <div id="grid" class="grid grid-3"></div>
   <dialog id="dlg" class="galeri">
     <div class="kepala-dialog"><h2>Model</h2><form method="dialog"><button class="btn kecil garis" aria-label="Tutup">✕ Tutup</button></form></div>
     <div class="isi-dialog">
       <div class="wadah3d"></div>
       <p class="ket keterangan-3d"></p>
-      <a class="ke-modul btn kecil" href="#">Buka modul terkait →</a>
+      <p><a class="ke-modul btn kecil" href="#">Buka modul terkait →</a> <button class="btn-ar btn kecil aksen" type="button">📱 Lihat di AR (HP)</button></p>
+      <p class="info-ar keterangan-3d" aria-live="polite"></p>
     </div>
   </dialog>
 </main>

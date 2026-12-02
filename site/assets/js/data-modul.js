@@ -82,7 +82,7 @@ export const MODUL = [
       { yt: "B-MVoPLvLiY", judul: "Fungsi grounding listrik rumah dan bahaya listrik tanpa grounding", kanal: "Pono Kayo Official", ket: "Gambarkan jalur arus bocor tanpa dan dengan grounding." },
       { yt: "7ewdWXLRmV8", judul: "Cara kerja pengaman listrik arus bocor ELCB", kanal: "KHALIF AnG", ket: "Apa yang dibandingkan ELCB sehingga bisa mendeteksi arus bocor?" },
     ],
-    lab: [],
+    lab: [{ href: "lab/k3-bahaya/", judul: "Temukan Bahayanya", ket: "Cari 8 sumber bahaya listrik di bengkel 3D, pelajari akibat dan pencegahannya." }],
     contoh: [{
       soal: "Seseorang menyentuh bodi mesin yang bocor bertegangan 220 V dengan tangan basah (R<sub>tubuh</sub> ≈ 1.000 Ω). Berapa arus yang mengalir dan apakah berbahaya?",
       langkah: ["Gunakan Hukum Ohm: I = V / R.", "I = 220 V / 1.000 Ω = 0,22 A = 220 mA.", "220 mA jauh di atas 30–50 mA (batas risiko fibrilasi jantung).", "ELCB 30 mA akan mendeteksi arus bocor ini dan memutus sumber dalam waktu sangat singkat."],
@@ -453,6 +453,7 @@ export const MODUL = [
     ],
     model: [
       M("kontaktor", "Kontaktor – contoh elektromagnet", "Klik “Beri tegangan kumparan”, lalu aktifkan tembus pandang untuk melihat armatur tertarik ke inti besi."),
+      M("motor_dc", "Motor DC sederhana – prinsip gaya Lorentz", "Klik “Putar”: kumparan jangkar berputar karena gaya pada kawat berarus di antara kutub U–S; komutator membalik arah arus setiap ½ putaran.", [0.6, -1.4, 0.9]),
       M("motor3f", "Motor listrik – bagian-bagiannya", "Klik “Bongkar” untuk melihat stator, rotor, bantalan, dan kipas. Aktifkan “Label” untuk nama bagian.", [1.0, -1.4, 0.7]),
     ],
     video: [
@@ -499,7 +500,7 @@ export const MODUL = [
         <li>Jalan tetapi cepat panas dan MCB trip → saklar sentrifugal tidak membuka (belitan bantu terus aktif) atau bantalan macet.</li>
         <li>Tidak ada respons sama sekali → suplai putus, sekring/MCB, atau belitan utama putus.</li></ul>` },
     ],
-    model: [M("motor1f", "Motor 1 fasa kapasitor start", "Klik “Saklar sentrifugal”: saat putaran naik, bobot terlempar keluar dan kontak membuka (belitan bantu terputus). Aktifkan tembus pandang.", [1.0, -1.4, 0.7])],
+    model: [M("motor1f", "Motor 1 fasa kapasitor start", "Klik “Saklar sentrifugal”: saat putaran naik, bobot terlempar keluar dan kontak membuka (belitan bantu terputus). Aktifkan tembus pandang.", [1.0, -1.4, 0.7]), M("pompa", "Aplikasi: pompa air sentrifugal", "Klik “Jalankan pompa”, lalu aktifkan tembus pandang untuk melihat impeler berputar.", [0.8, -1.4, 0.7])],
     video: [
       { yt: "KgcegVMe1-Y", judul: "Motor 1 phase dengan saklar sentrifugal", kanal: "Aroel Electric DIY", ket: "Kapan saklar sentrifugal membuka?" },
       { yt: "ogf9gQ3btqY", judul: "Membalik putaran motor 1 phase", kanal: "Borneo Madhani Electrical", ket: "Sambungan apa yang ditukar untuk membalik putaran?" },
@@ -738,7 +739,7 @@ export const MODUL = [
       { yt: "bnV1HqGIG_U", judul: "Motor won’t start? Troubleshoot the control schematic (bahasa Inggris)", kanal: "Factory Breakdown", ket: "Catat urutan titik ukur yang dipakai." },
       { yt: "JlENoVLt2us", judul: "Check contactor and overload relay with multimeter (bahasa Inggris)", kanal: "The Electrical Guy", ket: "Bagaimana menguji kumparan dan kontak NO/NC?" },
     ],
-    lab: [{ href: "lab/dol/", judul: "Simulator DOL", ket: "Pelajari perilaku normal sebelum mencari gangguan." }, { href: "lab/forward-reverse/", judul: "Forward–Reverse & Sequence", ket: "Analisis gangguan pada rangkaian interlock." }, { href: "lab/multimeter/", judul: "Multimeter Virtual", ket: "Latihan ukur aman dan mencari kabel putus." }],
+    lab: [{ href: "lab/troubleshoot/", judul: "Mode Teknisi", ket: "Gangguan acak pada starter DOL: ukur tegangan/continuity lalu diagnosis. Skor tersimpan." }, { href: "lab/dol/", judul: "Simulator DOL", ket: "Pelajari perilaku normal sebelum mencari gangguan." }, { href: "lab/forward-reverse/", judul: "Forward–Reverse & Sequence", ket: "Analisis gangguan pada rangkaian interlock." }, { href: "lab/multimeter/", judul: "Multimeter Virtual", ket: "Latihan ukur aman dan mencari kabel putus." }],
     contoh: [{ soal: "Gejala: F2 ON, H2 padam, START ditekan tetapi K1 tidak menarik. Pengukuran ke N: setelah F2 = 220 V, setelah 95–96 = 220 V, setelah STOP = 0 V. Di mana gangguannya?", langkah: ["Tegangan ada sebelum STOP dan hilang setelah STOP.", "Gangguan berada pada tombol STOP (kontak NC tidak menutup) atau kabel di terminalnya.", "Matikan, LOTO, uji continuity kontak STOP. Bila terbuka → ganti blok kontak."], jawab: "Kontak STOP (NC) terbuka/rusak atau kabelnya lepas." }],
     dipakai: [{ alat: "Perawatan mesin produksi", ket: "Mengurangi waktu henti (downtime)." }, { alat: "Laporan perbaikan", ket: "Dokumentasi gejala-penyebab-tindakan." }, { alat: "PBL", ket: "Penyusunan modul dan presentasi kelompok." }],
     kuis: [
