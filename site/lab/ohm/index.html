@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab Hukum Ohm | Lab Listrik Virtual</title>
+<meta name="description" content="Simulator Hukum Ohm: atur tegangan dan resistansi, amati arus, daya, dan nyala lampu.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="importmap">{"imports":{"three":"../../assets/vendor/three/three.module.js","three/addons/":"../../assets/vendor/three/addons/"}}</script>
+<script type="module" src="../../assets/js/site.js"></script>
+<script type="module" src="../../assets/js/sim-ohm.js"></script>
+</head>
+<body data-root="../../">
+<main class="wadah">
+  <nav class="remah" aria-label="Remah roti"><a href="../../">Beranda</a> › <a href="../">Lab Virtual</a> › <span aria-current="page">Hukum Ohm</span></nav>
+  <h1>Lab Hukum Ohm</h1>
+  <p>Atur tegangan sumber (V) dan resistansi beban (R). Amati arus (I), daya (P), kecepatan aliran arus, dan nyala beban. Terkait <a href="../../modul/02-hukum-ohm/">Pertemuan 2</a> dan <a href="../../modul/03-seri-paralel/">Pertemuan 3</a>.</p>
+
+  <div class="lab-tata">
+    <div>
+      <svg id="rangkaian" class="svg-rangkaian" viewBox="0 0 560 300" role="img" aria-label="Rangkaian sumber, saklar, amperemeter, beban, dan voltmeter">
+        <defs>
+          <radialGradient id="gLampu"><stop offset="0" stop-color="#fffbe0"/><stop offset=".35" stop-color="#ffd84d" stop-opacity=".9"/><stop offset="1" stop-color="#ffcf33" stop-opacity="0"/></radialGradient>
+          <radialGradient id="gPanas"><stop offset="0" stop-color="#ffd2a1"/><stop offset=".35" stop-color="#ff6a1a" stop-opacity=".9"/><stop offset="1" stop-color="#ff3d00" stop-opacity="0"/></radialGradient>
+        </defs>
+        <path d="M80,150 V60 H440 V240 H80 Z" fill="none" stroke="#8a94a3" stroke-width="4"/>
+        <path id="alir" class="alir" d="M80,150 V60 H440 V240 H80 Z" fill="none" stroke="#f5a400" stroke-width="4" stroke-linecap="round"/>
+        <!-- baterai -->
+        <rect x="55" y="128" width="50" height="40" fill="#fbfcfe"/>
+        <line x1="58" y1="138" x2="102" y2="138" stroke="#1b2430" stroke-width="4"/>
+        <line x1="70" y1="156" x2="90" y2="156" stroke="#1b2430" stroke-width="8"/>
+        <text x="110" y="143" font-size="16" font-weight="700">+</text>
+        <text x="16" y="154" font-size="14" font-weight="700">Sumber</text>
+        <text id="nVsvg" x="16" y="172" font-size="13" fill="#4a5566">DC</text>
+        <!-- saklar -->
+        <g id="saklarArea" style="cursor:pointer">
+          <rect x="180" y="30" width="62" height="50" fill="#fbfcfe"/>
+          <circle cx="190" cy="60" r="5" fill="#1b2430"/><circle cx="232" cy="60" r="5" fill="#1b2430"/>
+          <line id="saklarBatang" x1="190" y1="60" x2="232" y2="60" stroke="#1b2430" stroke-width="4" stroke-linecap="round"/>
+          <text x="186" y="100" font-size="12" fill="#4a5566">Saklar</text>
+        </g>
+        <!-- amperemeter -->
+        <circle cx="330" cy="60" r="22" fill="#fff" stroke="#1b2430" stroke-width="2.5"/>
+        <text x="322" y="66" font-size="17" font-weight="700">A</text>
+        <text id="tA" x="300" y="30" font-size="14" font-weight="700" fill="#14589e">0 mA</text>
+        <!-- beban -->
+        <circle id="glow" cx="440" cy="150" r="70" fill="url(#gLampu)" opacity="0"/>
+        <rect x="410" y="112" width="60" height="76" fill="#fbfcfe" opacity=".001"/>
+        <g data-beban="lampu">
+          <rect x="425" y="110" width="30" height="80" fill="#fbfcfe"/>
+          <circle cx="440" cy="150" r="28" fill="#fff" stroke="#1b2430" stroke-width="2.5"/>
+          <line x1="420" y1="130" x2="460" y2="170" stroke="#1b2430" stroke-width="2"/><line x1="460" y1="130" x2="420" y2="170" stroke="#1b2430" stroke-width="2"/>
+          <text x="470" y="198" font-size="12" fill="#4a5566">Lampu</text>
+        </g>
+        <g data-beban="pemanas" style="display:none">
+          <rect x="420" y="110" width="40" height="80" rx="6" fill="#fff" stroke="#1b2430" stroke-width="2.5"/>
+          <polyline points="440,112 430,122 450,132 430,142 450,152 430,162 450,172 430,182 440,188" fill="none" stroke="#b45309" stroke-width="2.5"/>
+          <text x="466" y="198" font-size="12" fill="#4a5566">Pemanas</text>
+        </g>
+        <g data-beban="resistor" style="display:none">
+          <rect x="425" y="110" width="30" height="80" fill="#fbfcfe"/>
+          <rect x="428" y="115" width="24" height="70" fill="#fff" stroke="#1b2430" stroke-width="2.5"/>
+          <text x="462" y="155" font-size="14" font-weight="700">R</text>
+        </g>
+        <!-- voltmeter -->
+        <polyline points="440,95 515,95 515,128" fill="none" stroke="#8a94a3" stroke-width="2" stroke-dasharray="4 3"/>
+        <polyline points="515,172 515,205 440,205" fill="none" stroke="#8a94a3" stroke-width="2" stroke-dasharray="4 3"/>
+        <circle cx="515" cy="150" r="22" fill="#fff" stroke="#1b2430" stroke-width="2.5"/>
+        <text x="508" y="156" font-size="17" font-weight="700">V</text>
+        <text id="tVm" x="492" y="268" font-size="14" font-weight="700" fill="#14589e">0 V</text>
+        <text x="200" y="290" font-size="12" fill="#4a5566">Garis oranye bergerak = arah arus konvensional (+ → −)</text>
+      </svg>
+      <div class="nilai-besar" style="margin-top:12px">
+        <div><small>Tegangan V</small><b id="nV">–</b></div>
+        <div><small>Resistansi R</small><b id="nR">–</b></div>
+        <div><small>Arus I = V/R</small><b id="nI">–</b></div>
+        <div><small>Daya P = V×I</small><b id="nP">–</b></div>
+      </div>
+      <p id="peringatan" class="peringatan" hidden></p>
+    </div>
+
+    <div class="panel-kontrol">
+      <div class="kartu">
+        <h2 style="margin-top:0">Kendali</h2>
+        <div class="slider-baris"><label for="sV">Tegangan V</label><input id="sV" type="range" min="0" max="24" step="0.5" value="12"><output id="oV" for="sV">12 V</output></div>
+        <div class="slider-baris"><label for="sR">Resistansi R</label><input id="sR" type="range" min="1" max="200" step="1" value="24"><output id="oR" for="sR">24 Ω</output></div>
+        <p style="margin:12px 0 6px"><b>Jenis beban</b></p>
+        <div class="pilihan" id="pilihBeban">
+          <button type="button" class="aktif" data-beban="lampu">💡 Lampu</button>
+          <button type="button" data-beban="pemanas">🔥 Pemanas</button>
+          <button type="button" data-beban="resistor">▭ Resistor</button>
+        </div>
+        <p style="margin:12px 0 0"><button id="btnSaklar" type="button" class="saklar" aria-pressed="true"><i></i> Saklar ON/OFF</button></p>
+      </div>
+      <div class="kartu segitiga">
+        <h2 style="margin-top:0">Segitiga Ohm</h2>
+        <p>Pilih besaran yang dicari:</p>
+        <div class="pilihan">
+          <button type="button" data-cari="V">Cari V</button>
+          <button type="button" data-cari="I" class="aktif">Cari I</button>
+          <button type="button" data-cari="R">Cari R</button>
+        </div>
+        <p><span class="rumus" id="rumusOhm">I = V ÷ R</span></p>
+      </div>
+      <div class="kartu">
+        <h2 style="margin-top:0">Tantangan</h2>
+        <ol id="daftarTantangan" class="tantangan"></ol>
+        <button id="btnTantangan" type="button" class="btn kecil garis">↻ Tantangan baru</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="kartu" style="margin-top:18px">
+    <h2 style="margin-top:0">Tabel pengamatan &amp; grafik V–I</h2>
+    <p>Tekan <b>Catat</b> untuk menyimpan nilai saat ini. Ulangi untuk beberapa nilai V pada R yang sama, lalu bandingkan dengan R berbeda. Apa bentuk grafiknya? Apa arti kemiringannya?</p>
+    <p><button id="btnCatat" type="button" class="btn kecil">＋ Catat</button> <button id="btnHapus" type="button" class="btn kecil garis">Hapus semua</button></p>
+    <div class="grid grid-2">
+      <div class="tabel-gulir"><table><thead><tr><th>No</th><th>V (volt)</th><th>R (Ω)</th><th>I (A)</th><th>P (W)</th></tr></thead><tbody id="tabelData"></tbody></table></div>
+      <svg id="grafik" viewBox="0 0 320 200" class="svg-rangkaian" role="img" aria-label="Grafik V terhadap I"></svg>
+    </div>
+  </section>
+</main>
+</body>
+</html>

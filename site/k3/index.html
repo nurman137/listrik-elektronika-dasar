@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K3 Corner | Lab Listrik Virtual</title>
+<meta name="description" content="Keselamatan kerja kelistrikan: aturan emas, LOTO, efek arus pada tubuh, P3K sengatan listrik, kode warna kabel.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script type="importmap">{"imports":{"three":"../assets/vendor/three/three.module.js","three/addons/":"../assets/vendor/three/addons/"}}</script>
+<script type="module" src="../assets/js/site.js"></script>
+<script type="module">
+  import { pasangSemua } from "../assets/js/viewer3d.js";
+  pasangSemua();
+</script>
+</head>
+<body data-root="../">
+<main class="wadah">
+  <nav class="remah" aria-label="Remah roti"><a href="../">Beranda</a> › <span aria-current="page">K3 Corner</span></nav>
+  <h1>⚡ K3 Corner – Keselamatan Kerja Kelistrikan</h1>
+  <div class="catatan bahaya"><p><b>Simulasi di web ini tidak menggantikan pelatihan dan prosedur K3 di bengkel.</b> Ikuti instruksi dosen/teknisi dan SOP laboratorium.</p></div>
+  <p><a class="btn aksen" href="../lab/k3-bahaya/">🎯 Main “Temukan Bahayanya” di bengkel 3D →</a></p>
+
+  <div class="grid grid-2">
+    <section class="kartu">
+      <h2 style="margin-top:0">10 aturan emas</h2>
+      <ol>
+        <li>Anggap setiap kabel dan terminal <b>bertegangan</b> sampai terbukti tidak.</li>
+        <li>Matikan sumber, <b>kunci dan beri label</b> (LOTO) sebelum bekerja.</li>
+        <li><b>Ukur</b> untuk memastikan bebas tegangan dengan alat ukur yang sudah diuji.</li>
+        <li>Gunakan alat ukur dengan <b>kategori (CAT) dan rating</b> yang sesuai.</li>
+        <li>Pakai <b>APD</b>: sepatu safety, sarung tangan isolasi, kacamata.</li>
+        <li>Jangan bekerja dengan tangan/lantai <b>basah</b>.</li>
+        <li>Jangan pernah <b>melepas atau menjembatani</b> pengaman (MCB, ELCB, grounding, E-stop).</li>
+        <li>Pastikan <b>grounding (PE)</b> setiap bodi logam tersambung.</li>
+        <li>Kenali letak <b>MCB utama dan tombol darurat</b>.</li>
+        <li>Bekerja <b>tidak sendirian</b> pada instalasi bertegangan; laporkan setiap kerusakan.</li>
+      </ol>
+    </section>
+    <section class="kartu">
+      <h2 style="margin-top:0">Prosedur LOTO (Lock Out Tag Out)</h2>
+      <ol class="langkah-daftar">
+        <li>Beri tahu operator dan pihak terkait.</li>
+        <li>Matikan mesin dengan prosedur normal.</li>
+        <li>Putus sumber energi (MCB/isolator) – juga energi lain: pneumatik, hidrolik, pegas.</li>
+        <li>Pasang gembok pribadi dan label “JANGAN DINYALAKAN”.</li>
+        <li>Lepaskan energi tersimpan (kapasitor, tekanan).</li>
+        <li>Verifikasi: ukur tegangan, coba tombol START (harus tidak jalan).</li>
+        <li>Kerjakan perbaikan. Setelah selesai, lepas gembok oleh pemasangnya sendiri.</li>
+      </ol>
+    </section>
+  </div>
+
+  <div class="grid grid-2" style="margin-top:18px">
+    <section class="kartu">
+      <h2 style="margin-top:0">Efek arus AC 50 Hz pada tubuh</h2>
+      <div class="tabel-gulir"><table>
+        <tr><th>Arus (perkiraan)</th><th>Efek</th></tr>
+        <tr><td>± 1 mA</td><td>Mulai terasa</td></tr>
+        <tr><td>± 5–10 mA</td><td>Nyeri, masih dapat melepaskan</td></tr>
+        <tr><td>± 10–30 mA</td><td>Kejang otot, sulit melepaskan</td></tr>
+        <tr><td>&gt; 30–50 mA</td><td>Risiko fibrilasi jantung</td></tr>
+        <tr><td>&gt; 100 mA</td><td>Sangat berbahaya/fatal</td></tr>
+      </table></div>
+      <p class="keterangan-3d">Itulah sebabnya ELCB/RCCB untuk proteksi manusia memakai batas 30 mA.</p>
+    </section>
+    <section class="kartu">
+      <h2 style="margin-top:0">P3K korban sengatan listrik</h2>
+      <ol>
+        <li><b>Jangan menyentuh korban</b> yang masih terhubung dengan sumber listrik.</li>
+        <li>Putuskan sumber (MCB/E-stop). Bila tidak mungkin, dorong korban dengan benda kering non-konduktor (kayu, plastik).</li>
+        <li>Hubungi bantuan medis/petugas P3K kampus.</li>
+        <li>Periksa respons dan napas; bila tidak bernapas, lakukan RJP oleh orang terlatih.</li>
+        <li>Tutup luka bakar dengan kain bersih; jangan dioles bahan apa pun.</li>
+        <li>Korban sengatan tetap perlu diperiksa dokter walaupun tampak sehat.</li>
+      </ol>
+    </section>
+  </div>
+
+  <div class="grid grid-2" style="margin-top:18px">
+    <section class="kartu">
+      <h2 style="margin-top:0">Warna kabel (PUIL)</h2>
+      <table>
+        <tr><th>Penghantar</th><th>Warna</th></tr>
+        <tr><td>L1</td><td><span class="lencana" style="background:#7a4a1e;color:#fff">Coklat</span></td></tr>
+        <tr><td>L2</td><td><span class="lencana" style="background:#1a1a1a;color:#fff">Hitam</span></td></tr>
+        <tr><td>L3</td><td><span class="lencana" style="background:#8a8d91;color:#fff">Abu-abu</span></td></tr>
+        <tr><td>N</td><td><span class="lencana" style="background:#1f64c8;color:#fff">Biru</span></td></tr>
+        <tr><td>PE</td><td><span class="lencana" style="background:linear-gradient(90deg,#2e9e4f 50%,#f2c200 50%);color:#000">Hijau-kuning</span></td></tr>
+      </table>
+      <h3>Warna lampu indikator (IEC 60204-1)</h3>
+      <p>Merah = bahaya/darurat · Kuning = tidak normal · Hijau = normal · Biru = wajib tindakan · Putih = informasi.</p>
+    </section>
+    <section class="kartu">
+      <h2 style="margin-top:0">Proteksi: MCB vs ELCB</h2>
+      <p><b>MCB</b> melindungi kabel & peralatan dari beban lebih dan hubung singkat. <b>ELCB/RCCB</b> melindungi manusia dari arus bocor ≥ 30 mA. Lihat cara kerja MCB di bawah.</p>
+      <div data-model="assets/models/mcb.glb" data-poster="assets/img/models/mcb.png" data-judul="MCB" style="height:340px"></div>
+    </section>
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latihan &amp; Mode Ujian | Lab Listrik Virtual</title>
+<meta name="description" content="Bank soal, latihan per pertemuan, dan mode ujian berwaktu UTS/UAS.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script type="module" src="../assets/js/site.js"></script>
+<script type="module">
+  import { h, url, progres } from "../assets/js/site.js";
+  import { MODUL } from "../assets/js/data-modul.js";
+  import { BANK } from "../assets/js/bank-soal.js";
+  import { renderKuis } from "../assets/js/kuis.js";
+  import { PAKET, poolSoal, mulaiUjian, riwayat } from "../assets/js/ujian.js";
+  const $ = (s) => document.querySelector(s);
+
+  // ---------- mode ujian ----------
+  for (const [k, p] of Object.entries(PAKET)) $("#paket").append(h("option", { value: k }, `${p.nama} – ${poolSoal(p.modul).length} soal di bank`));
+  function tampilRiwayat() {
+    const r = riwayat();
+    $("#riwayat").innerHTML = r.length ? "" : "<tr><td colspan='4'>Belum ada.</td></tr>";
+    r.forEach((x) => $("#riwayat").append(h("tr", {}, h("td", {}, new Date(x.tanggal).toLocaleString("id-ID")), h("td", {}, PAKET[x.paket]?.nama || x.paket),
+      h("td", {}, `${x.benar}/${x.total}`), h("td", {}, h("b", {}, x.skor)))));
+  }
+  $("#formUjian").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const o = { paket: $("#paket").value, jumlah: Number($("#jumlah").value), menit: Number($("#menit").value), nama: $("#nama").value.trim(), nim: $("#nim").value.trim() };
+    $("#persiapan").hidden = true;
+    $("#arenaUjian").hidden = false;
+    mulaiUjian($("#arenaUjian"), o, () => { $("#arenaUjian").hidden = true; $("#persiapan").hidden = false; tampilRiwayat(); });
+    tampilRiwayat();
+  });
+  tampilRiwayat();
+
+  // ---------- latihan per pertemuan ----------
+  const sel = $("#pilih"), wadah = $("#kuis"), tbody = $("#rekap");
+  for (const m of MODUL) {
+    if (m.jenis === "ujian") continue;
+    sel.append(h("option", { value: m.no }, `P${m.no} – ${m.judul} (${m.kuis.length + (BANK[m.no]?.length || 0)} soal)`));
+    const p = progres.modul(m.no);
+    tbody.append(h("tr", {}, h("td", {}, `P${m.no}`), h("td", {}, h("a", { href: url(`modul/${m.slug}/#kuis`) }, m.judul)),
+      h("td", {}, p.skor !== undefined ? String(p.skor) : "–"), h("td", {}, p.selesai ? "✔" : "")));
+  }
+  function tampil() {
+    const m = MODUL.find((x) => x.no === Number(sel.value));
+    renderKuis(wadah, [...m.kuis, ...(BANK[m.no] || [])], { noModul: m.no });
+  }
+  sel.addEventListener("change", tampil);
+  tampil();
+</script>
+</head>
+<body data-root="../">
+<main class="wadah">
+  <nav class="remah" aria-label="Remah roti"><a href="../">Beranda</a> › <span aria-current="page">Latihan</span></nav>
+  <h1>Latihan &amp; Mode Ujian</h1>
+  <p>Soal diambil dari kuis setiap pertemuan ditambah bank soal; soal hitungan memakai angka acak sehingga setiap percobaan berbeda. Kisi-kisi ada di halaman <a href="../modul/08-uts/">UTS</a> dan <a href="../modul/16-uas/">UAS</a>. Skor hanya tersimpan di perangkat ini dan bukan nilai resmi.</p>
+
+  <section class="kartu" id="ujian">
+    <h2 style="margin-top:0">⏱ Mode ujian berwaktu</h2>
+    <div id="persiapan">
+      <form id="formUjian" class="grid grid-2" style="align-items:end">
+        <label>Paket soal<select id="paket" class="input"></select></label>
+        <label>Jumlah soal<select id="jumlah" class="input"><option>10</option><option selected>20</option><option>30</option></select></label>
+        <label>Waktu (menit)<select id="menit" class="input"><option>10</option><option selected>30</option><option>45</option><option>60</option></select></label>
+        <label>Nama (opsional, untuk cetak hasil)<input id="nama" class="input" autocomplete="name"></label>
+        <label>NIM (opsional)<input id="nim" class="input"></label>
+        <div><button class="btn aksen" type="submit">Mulai ujian →</button></div>
+      </form>
+      <p class="keterangan-3d">Selama ujian tidak ada pembahasan. Jawaban dikumpulkan otomatis saat waktu habis. Setelah selesai tersedia skor, rekap per pertemuan, pembahasan lengkap, dan tombol cetak/PDF.</p>
+      <h3>Riwayat ujian (10 terakhir)</h3>
+      <div class="tabel-gulir"><table><thead><tr><th>Tanggal</th><th>Paket</th><th>Benar</th><th>Skor</th></tr></thead><tbody id="riwayat"></tbody></table></div>
+    </div>
+    <div id="arenaUjian" hidden></div>
+  </section>
+
+  <div class="grid" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;margin-top:20px">
+    <section class="kartu">
+      <h2 style="margin-top:0">Latihan per pertemuan (dengan pembahasan langsung)</h2>
+      <label for="pilih"><b>Pertemuan</b></label>
+      <select id="pilih" class="input" style="margin:6px 0 16px"></select>
+      <div id="kuis"></div>
+    </section>
+    <section class="kartu" style="align-self:start">
+      <h2 style="margin-top:0">Rekap skor kuis</h2>
+      <div class="tabel-gulir"><table><thead><tr><th>P</th><th>Modul</th><th>Skor</th><th>Selesai</th></tr></thead><tbody id="rekap"></tbody></table></div>
+    </section>
+  </div>
+</main>
+<style>@media (max-width: 860px) { main .grid[style] { grid-template-columns: 1fr !important; } }</style>
+</body>
+</html>

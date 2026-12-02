@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wiring Instalasi Lampu | Lab Listrik Virtual</title>
+<meta name="description" content="Latihan merangkai kabel instalasi lampu sakelar tunggal dan sakelar tukar dengan pemeriksaan otomatis.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="importmap">{"imports":{"three":"../../assets/vendor/three/three.module.js","three/addons/":"../../assets/vendor/three/addons/"}}</script>
+<script type="module" src="../../assets/js/site.js"></script>
+<script type="module" src="../../assets/js/sim-wiring.js"></script>
+</head>
+<body data-root="../../">
+<main class="wadah">
+  <nav class="remah" aria-label="Remah roti"><a href="../../">Beranda</a> › <a href="../">Lab Virtual</a> › <span aria-current="page">Wiring Instalasi Lampu</span></nav>
+  <h1>Wiring Instalasi Lampu</h1>
+  <p>Pilih warna kabel, klik terminal awal lalu terminal tujuan untuk memasang kabel (klik kabel untuk menghapusnya). Klik sakelar untuk mengubah posisinya, lalu tekan <b>Periksa instalasi</b>. Terkait <a href="../../modul/06-instalasi-lampu/">Pertemuan 6</a>.</p>
+  <div class="lab-tata">
+    <div>
+      <div class="pilihan" id="pilihModeW" style="margin-bottom:10px"><button type="button" data-m="tunggal">Sakelar tunggal</button><button type="button" data-m="tukar">Sakelar tukar (tangga)</button> <span id="status" class="lencana abu" style="align-self:center"></span></div>
+      <svg id="papanWiring" class="svg-rangkaian" viewBox="0 0 640 400" role="group" aria-label="Papan wiring instalasi lampu"></svg>
+      <p id="infoPilih" class="keterangan-3d"></p>
+      <p id="pesan" class="peringatan" role="alert" hidden></p>
+      <p><button id="btnResetMCB" type="button" class="btn kecil aksen" hidden>Reset MCB</button></p>
+    </div>
+    <div class="panel-kontrol">
+      <div class="kartu">
+        <p style="margin-top:0"><b>Warna kabel</b></p>
+        <div class="pilihan" id="pilihWarna"><button type="button" data-w="coklat"></button><button type="button" data-w="hitam"></button><button type="button" data-w="biru"></button><button type="button" data-w="hijaukuning"></button></div>
+        <p style="margin-bottom:0"><button id="btnPeriksa" type="button" class="btn">✔ Periksa instalasi</button> <button id="btnHapus" type="button" class="btn kecil garis">Hapus semua kabel</button> <button id="btnContoh" type="button" class="btn kecil garis">Lihat contoh jawaban</button></p>
+      </div>
+      <div class="kartu"><h2 style="margin-top:0">Hasil pemeriksaan</h2><ul id="hasilPeriksa" class="tantangan"><li style="list-style:none">Belum diperiksa.</li></ul></div>
+      <div class="catatan k3"><p>Di dunia nyata: <b>matikan MCB dan pastikan bebas tegangan</b> sebelum memasang kabel. Simulasi ini tidak menggantikan praktik dengan pengawasan.</p></div>
+    </div>
+  </div>
+</main>
+</body>
+</html>

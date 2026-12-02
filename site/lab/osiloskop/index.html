@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Osiloskop AC | Lab Listrik Virtual</title>
+<meta name="description" content="Osiloskop virtual: gelombang sinus 1 fasa dan 3 fasa, nilai rms, puncak, periode, dan diagram fasor.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="importmap">{"imports":{"three":"../../assets/vendor/three/three.module.js","three/addons/":"../../assets/vendor/three/addons/"}}</script>
+<script type="module" src="../../assets/js/site.js"></script>
+<script type="module" src="../../assets/js/sim-osiloskop.js"></script>
+</head>
+<body data-root="../../">
+<main class="wadah">
+  <nav class="remah" aria-label="Remah roti"><a href="../../">Beranda</a> › <a href="../">Lab Virtual</a> › <span aria-current="page">Osiloskop AC</span></nav>
+  <h1>Osiloskop AC</h1>
+  <p>Amati bentuk gelombang tegangan AC. Ubah tegangan rms, frekuensi, dan skala layar (V/div, ms/div). Mode 3 fasa menampilkan tiga gelombang yang bergeser 120° beserta diagram fasornya. Terkait <a href="../../modul/05-listrik-ac/">Pertemuan 5</a>.</p>
+  <div class="lab-tata">
+    <div>
+      <canvas id="layar" style="width:100%;aspect-ratio:10/8;border-radius:12px;border:6px solid #2b2f36;display:block" aria-label="Layar osiloskop"></canvas>
+      <div class="nilai-besar" style="margin-top:12px">
+        <div><small>V puncak</small><b id="nVp">–</b></div><div><small>V puncak-puncak</small><b id="nVpp">–</b></div>
+        <div><small>Periode T = 1/f</small><b id="nT">–</b></div><div><small>ω = 2πf</small><b id="nW">–</b></div>
+        <div><small>V antarfasa (3 fasa)</small><b id="nLL">–</b></div>
+      </div>
+    </div>
+    <div class="panel-kontrol">
+      <div class="kartu">
+        <div class="pilihan" id="pilihMode" style="margin-bottom:10px"><button type="button" data-mode="1">1 fasa</button><button type="button" data-mode="3">3 fasa</button><button type="button" id="btnJeda">⏸ Jeda</button></div>
+        <div class="slider-baris"><label for="sV">V rms</label><input id="sV" type="range" min="0" max="400" step="1" value="220"><output id="oV">220 V</output></div>
+        <div class="slider-baris"><label for="sF">Frekuensi</label><input id="sF" type="range" min="10" max="100" step="1" value="50"><output id="oF">50 Hz</output></div>
+        <p style="margin:10px 0 4px"><b>Skala waktu</b></p>
+        <div class="pilihan" id="pilihT"><button type="button" data-t="1">1 ms/div</button><button type="button" data-t="2">2 ms/div</button><button type="button" data-t="5">5 ms/div</button><button type="button" data-t="10">10 ms/div</button></div>
+        <p style="margin:10px 0 4px"><b>Skala tegangan</b></p>
+        <div class="pilihan" id="pilihVd"><button type="button" data-v="50">50 V/div</button><button type="button" data-v="100">100 V/div</button><button type="button" data-v="200">200 V/div</button></div>
+      </div>
+      <div class="kartu"><p style="margin-top:0"><b>Diagram fasor</b> (diperlambat agar terlihat; proyeksi vertikal = nilai sesaat)</p>
+        <canvas id="fasor" style="width:100%;aspect-ratio:4/3;display:block"></canvas></div>
+      <div class="kartu">
+        <h2 style="margin-top:0">Tantangan <span id="skor" class="lencana"></span></h2>
+        <ol id="tugas" class="tantangan"></ol>
+      </div>
+    </div>
+  </div>
+</main>
+</body>
+</html>

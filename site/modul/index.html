@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daftar Modul | Lab Listrik Virtual</title>
+<meta name="description" content="Daftar 16 pertemuan mata kuliah Listrik dan Elektronika Dasar.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script type="module" src="../assets/js/site.js"></script>
+<script type="module">
+  import { h, url, progres } from "../assets/js/site.js";
+  import { MODUL } from "../assets/js/data-modul.js";
+  const g = document.getElementById("grid");
+  for (const m of MODUL) {
+    const s = progres.modul(m.no);
+    g.append(h("a", { class: `kartu kartu-modul ${m.jenis === "ujian" ? "ujian" : ""}`, href: url(`modul/${m.slug}/`) },
+      h("div", { class: "gambar" }, m.gambar ? h("img", { src: url(m.gambar), alt: "", loading: "lazy" }) : h("span", { class: "nomor" }, String(m.no).padStart(2, "0"))),
+      h("div", { class: "isi" },
+        h("div", {}, h("span", { class: m.jenis === "ujian" ? "lencana aksen" : "lencana" }, `Pertemuan ${m.no}`), " ",
+          s.selesai ? h("span", { class: "lencana hijau" }, "✔ selesai") : null, " ",
+          m.k3 ? h("span", { class: "lencana aksen", title: "Perhatikan K3" }, "⚡ K3") : null),
+        h("h3", {}, m.judul), h("p", {}, m.ringkas))));
+  }
+</script>
+</head>
+<body data-root="../">
+<main class="wadah">
+  <nav class="remah" aria-label="Remah roti"><a href="../">Beranda</a> › <span aria-current="page">Modul</span></nav>
+  <h1>Modul Pertemuan</h1>
+  <p>Setiap modul memakai alur yang sama: tujuan → pemantik → materi → animasi 3D → video → simulasi → contoh soal → di mana dipakai → kuis → worksheet → ringkasan.</p>
+  <div id="grid" class="grid grid-4"></div>
+</main>
+</body>
+</html>

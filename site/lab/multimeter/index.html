@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multimeter Virtual | Lab Listrik Virtual</title>
+<meta name="description" content="Multimeter digital virtual 3D: ukur tegangan DC/AC, arus, resistansi, dan continuity dengan aman.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="importmap">{"imports":{"three":"../../assets/vendor/three/three.module.js","three/addons/":"../../assets/vendor/three/addons/"}}</script>
+<script type="module" src="../../assets/js/site.js"></script>
+<script type="module" src="../../assets/js/sim-multimeter.js"></script>
+</head>
+<body data-root="../../">
+<main class="wadah">
+  <nav class="remah" aria-label="Remah roti"><a href="../../">Beranda</a> › <a href="../">Lab Virtual</a> › <span aria-current="page">Multimeter Virtual</span></nav>
+  <h1>Multimeter Virtual</h1>
+  <p>Pilih posisi selektor, pilih jack untuk probe merah, lalu klik titik ukur untuk memasang probe (bergantian merah → hitam). Kesalahan yang di dunia nyata berbahaya boleh dicoba di sini – lalu pelajari akibatnya. Terkait <a href="../../modul/04-alat-ukur/">Pertemuan 4</a>.</p>
+
+  <div class="lab-tata">
+    <div class="panel-kontrol">
+      <div id="mm3d" style="height:420px"></div>
+      <p class="keterangan-3d" style="margin:0">Klik kenop selektor pada model 3D untuk memutarnya, atau gunakan tombol di bawah.</p>
+      <div class="lcd" aria-live="polite"><small id="lcdSatuan">OFF</small><span id="lcdTeks"></span></div>
+      <p id="catatan" class="keterangan-3d" style="margin:0;min-height:1.4em"></p>
+      <p id="peringatanMM" class="peringatan" role="alert" hidden></p>
+      <p><button id="btnSekring" type="button" class="btn kecil aksen" hidden>🔧 Ganti sekring multimeter</button></p>
+      <div class="kartu">
+        <p style="margin-top:0"><b>Selektor (mode)</b></p>
+        <div class="pilihan" id="pilihMode"></div>
+        <p><b>Jack probe merah</b> <span class="keterangan-3d">(probe hitam selalu di COM)</span></p>
+        <div class="pilihan" id="pilihJack"></div>
+      </div>
+    </div>
+
+    <div class="panel-kontrol">
+      <svg id="papan" class="svg-rangkaian" viewBox="0 0 620 430" role="group" aria-label="Papan latihan pengukuran">
+        <rect x="6" y="6" width="608" height="225" rx="12" fill="#eef3f8" stroke="#d9e0e8"/>
+        <rect x="6" y="242" width="608" height="182" rx="12" fill="#f6efe2" stroke="#e5d9c3"/>
+        <text x="20" y="28" font-size="13" font-weight="700" fill="#0b3c6f">Papan latihan DC 12 V</text>
+        <text x="20" y="264" font-size="13" font-weight="700" fill="#7a5a12">Meja kerja – komponen lepas (tanpa tegangan)</text>
+        <!-- kawat DC -->
+        <path d="M40,60 H400 V200 H40 Z" fill="none" stroke="#8a94a3" stroke-width="4"/>
+        <path id="alirDC" class="alir" d="M40,60 H400 V200 H40 Z" fill="none" stroke="#f5a400" stroke-width="3" style="--durasi:1.4s"/>
+        <!-- baterai -->
+        <rect x="18" y="108" width="44" height="40" fill="#eef3f8"/>
+        <line x1="20" y1="120" x2="60" y2="120" stroke="#1b2430" stroke-width="4"/>
+        <line x1="30" y1="136" x2="50" y2="136" stroke="#1b2430" stroke-width="8"/>
+        <text x="66" y="125" font-size="12" font-weight="700">+12 V</text>
+        <!-- saklar SW -->
+        <g id="swArea" style="cursor:pointer">
+          <rect x="92" y="34" width="56" height="40" fill="#eef3f8"/>
+          <circle cx="100" cy="60" r="4.5" fill="#1b2430"/><circle cx="140" cy="60" r="4.5" fill="#1b2430"/>
+          <line id="swBatang" x1="100" y1="60" x2="140" y2="60" stroke="#1b2430" stroke-width="4" stroke-linecap="round"/>
+          <text x="108" y="90" font-size="12" font-weight="700">SW</text>
+        </g>
+        <!-- jumper J1 -->
+        <rect x="196" y="48" width="48" height="24" fill="#eef3f8"/>
+        <rect x="198" y="56" width="6" height="8" fill="#b8bcc2"/><rect x="236" y="56" width="6" height="8" fill="#b8bcc2"/>
+        <rect id="j1" x="196" y="51" width="48" height="18" rx="3" fill="#1e5aa8"/>
+        <text x="200" y="90" font-size="12" font-weight="700">J1</text>
+        <!-- R1 -->
+        <rect x="288" y="48" width="62" height="24" rx="3" fill="#fff" stroke="#1b2430" stroke-width="2.5"/>
+        <text x="300" y="65" font-size="12" font-weight="700">R1</text>
+        <text x="292" y="92" font-size="12" fill="#4a5566">100 Ω</text>
+        <!-- R2 -->
+        <rect x="388" y="100" width="24" height="62" rx="3" fill="#fff" stroke="#1b2430" stroke-width="2.5"/>
+        <text x="362" y="128" font-size="12" font-weight="700">R2</text>
+        <text x="342" y="144" font-size="12" fill="#4a5566">200 Ω</text>
+        <!-- titik ukur DC -->
+        <circle class="titik" data-titik="A" cx="62" cy="60" r="10"/><text x="54" y="42" font-size="12" font-weight="700">A</text>
+        <circle class="titik" data-titik="B" cx="172" cy="60" r="10"/><text x="166" y="42" font-size="12" font-weight="700">B</text>
+        <circle class="titik" data-titik="B2" cx="266" cy="60" r="10"/><text x="256" y="42" font-size="12" font-weight="700">B2</text>
+        <circle class="titik" data-titik="C" cx="374" cy="60" r="10"/><text x="368" y="42" font-size="12" font-weight="700">C</text>
+        <circle class="titik" data-titik="G" cx="220" cy="200" r="10"/><text x="214" y="224" font-size="12" font-weight="700">G</text>
+        <!-- stop kontak -->
+        <rect x="455" y="40" width="140" height="150" rx="16" fill="#fff" stroke="#c9cdd2" stroke-width="2"/>
+        <circle cx="525" cy="112" r="52" fill="#f2f3f4" stroke="#c9cdd2" stroke-width="2"/>
+        <rect x="517" y="58" width="16" height="10" rx="2" fill="#b8bcc2"/><rect x="517" y="156" width="16" height="10" rx="2" fill="#b8bcc2"/>
+        <circle class="titik" data-titik="L" cx="503" cy="112" r="10"/><text x="482" y="116" font-size="12" font-weight="700" fill="#7a4a1e">L</text>
+        <circle class="titik" data-titik="N" cx="547" cy="112" r="10"/><text x="562" y="116" font-size="12" font-weight="700" fill="#1f64c8">N</text>
+        <circle class="titik" data-titik="PE" cx="525" cy="63" r="9"/><text x="540" y="56" font-size="11" font-weight="700" fill="#5d7a12">PE</text>
+        <text x="462" y="208" font-size="12" font-weight="700">Stop kontak 220 V~</text>
+        <!-- meja kerja: R3 -->
+        <line x1="60" y1="330" x2="225" y2="330" stroke="#8a94a3" stroke-width="3"/>
+        <rect x="108" y="316" width="70" height="28" rx="12" fill="#e5d3a8" stroke="#8a7a55" stroke-width="2"/>
+        <rect x="120" y="316" width="7" height="28" fill="#f2c200"/><rect x="133" y="316" width="7" height="28" fill="#7c3aed"/><rect x="146" y="316" width="7" height="28" fill="#7a4a1e"/><rect x="163" y="316" width="5" height="28" fill="#c9a64b"/>
+        <text x="120" y="366" font-size="12" font-weight="700">R3</text>
+        <circle class="titik" data-titik="R3a" cx="60" cy="330" r="10"/><circle class="titik" data-titik="R3b" cx="225" cy="330" r="10"/>
+        <!-- kabel A & B -->
+        <path d="M300,300 C350,280 420,320 470,300" fill="none" stroke="#7a4a1e" stroke-width="6" stroke-linecap="round"/>
+        <text x="365" y="290" font-size="12" font-weight="700">Kabel A</text>
+        <circle class="titik" data-titik="KAa" cx="300" cy="300" r="10"/><circle class="titik" data-titik="KAb" cx="470" cy="300" r="10"/>
+        <path d="M300,385 C350,365 420,405 470,385" fill="none" stroke="#1f64c8" stroke-width="6" stroke-linecap="round"/>
+        <text x="365" y="372" font-size="12" font-weight="700">Kabel B</text>
+        <circle class="titik" data-titik="KBa" cx="300" cy="385" r="10"/><circle class="titik" data-titik="KBb" cx="470" cy="385" r="10"/>
+      </svg>
+      <div class="kartu">
+        <p style="margin-top:0"><b>Probe yang akan dipasang</b></p>
+        <div class="pilihan" id="pilihProbe">
+          <button type="button" data-probe="merah" class="aktif">● Probe merah</button>
+          <button type="button" data-probe="hitam">● Probe hitam (COM)</button>
+          <button type="button" id="btnLepas">Lepas probe</button>
+        </div>
+        <p id="infoProbe" class="keterangan-3d"></p>
+        <div class="pilihan">
+          <button id="btnSW" type="button" class="saklar" aria-pressed="true"><i></i> Saklar SW</button>
+          <button id="btnJ1" type="button" class="saklar" aria-pressed="true"><i></i> Jumper J1 terpasang</button>
+        </div>
+      </div>
+      <div class="kartu">
+        <h2 style="margin-top:0">Tantangan <span id="skorTugas" class="lencana"></span></h2>
+        <ol id="tugas" class="tantangan"></ol>
+        <details><summary>Petunjuk</summary>
+          <ul>
+            <li>Tegangan: selektor V= atau V~, probe merah di VΩ, pasang paralel.</li>
+            <li>Arus: lepas jumper J1, selektor mA dan jack mA, lalu pasang probe merah di B dan hitam di B2 (seri).</li>
+            <li>Resistansi: matikan saklar SW lebih dulu; komponen lepas bisa langsung diukur.</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+  </div>
+</main>
+</body>
+</html>

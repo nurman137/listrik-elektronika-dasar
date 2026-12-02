@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terminal Box Y/Δ | Lab Listrik Virtual</title>
+<meta name="description" content="Pasang jumper hubung bintang atau segitiga pada terminal motor 3 fasa sesuai papan nama, dan balik arah putaran.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="importmap">{"imports":{"three":"../../assets/vendor/three/three.module.js","three/addons/":"../../assets/vendor/three/addons/"}}</script>
+<script type="module" src="../../assets/js/site.js"></script>
+<script type="module" src="../../assets/js/sim-terminal.js"></script>
+</head>
+<body data-root="../../">
+<main class="wadah">
+  <nav class="remah" aria-label="Remah roti"><a href="../../">Beranda</a> › <a href="../">Lab Virtual</a> › <span aria-current="page">Terminal Box Y/Δ</span></nav>
+  <h1>Terminal Box Y/Δ</h1>
+  <p>Jaringan: <b>380 V antarfasa</b>. Pilih papan nama motor, lalu pasang plat jumper pada terminal (klik garis putus-putus). Amati tegangan belitan dan arah putaran motor. Terkait <a href="../../modul/11-motor-3-fasa/">Pertemuan 11</a>.</p>
+  <div class="lab-tata">
+    <div>
+      <svg id="papanTB" class="svg-rangkaian" viewBox="0 0 580 330" role="group" aria-label="Papan terminal motor"></svg>
+      <div id="hasilTB" class="catatan" aria-live="polite"></div>
+      <div class="grid grid-2">
+        <div><div id="tb3d" style="height:260px"></div><p class="keterangan-3d">Kotak terminal 3D (jumper tampil bila susunan Y atau Δ).</p></div>
+        <div><div id="motor3d" style="height:260px"></div><p class="keterangan-3d">Motor: perhatikan arah putaran poros.</p></div>
+      </div>
+    </div>
+    <div class="panel-kontrol">
+      <div class="kartu">
+        <p style="margin-top:0"><b>Papan nama motor</b></p>
+        <div class="pilihan" id="pilihPapan"><button type="button" data-p="a">Δ/Y 220/380 V</button><button type="button" data-p="b">Δ/Y 380/660 V</button></div>
+        <p id="infoPapan" class="keterangan-3d"></p>
+        <p><b>Pasang cepat</b></p>
+        <div class="pilihan"><button id="btnY" type="button">Bintang (Y)</button><button id="btnD" type="button">Segitiga (Δ)</button><button id="btnLepas" type="button">Lepas semua</button></div>
+        <p><button id="btnTukar" type="button" class="saklar" aria-pressed="false"><i></i> Tukar L1 ↔ L3</button></p>
+      </div>
+      <div class="kartu"><p style="margin-top:0"><b>Ingat</b></p><ul>
+        <li>Y: W2–U2–V2 disatukan; tegangan belitan = V<sub>LL</sub>/√3.</li><li>Δ: U1–W2, V1–U2, W1–V2; tegangan belitan = V<sub>LL</sub>.</li>
+        <li>Papan nama “220/380 V Δ/Y” → di jaringan 380 V pakai Y.</li><li>Tukar dua fasa → arah putaran berbalik.</li></ul></div>
+      <div class="kartu">
+        <h2 style="margin-top:0">Tantangan <span id="skor" class="lencana"></span></h2>
+        <ol id="tugas" class="tantangan"></ol>
+      </div>
+    </div>
+  </div>
+</main>
+</body>
+</html>

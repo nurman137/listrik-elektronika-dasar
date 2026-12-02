@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forward–Reverse & Sequence | Lab Listrik Virtual</title>
+<meta name="description" content="Simulator rangkaian forward–reverse dengan interlock dan sequence dua motor, dengan conveyor 3D.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="importmap">{"imports":{"three":"../../assets/vendor/three/three.module.js","three/addons/":"../../assets/vendor/three/addons/"}}</script>
+<script type="module" src="../../assets/js/site.js"></script>
+<script type="module" src="../../assets/js/sim-fr.js"></script>
+</head>
+<body data-root="../../">
+<main class="wadah">
+  <nav class="remah" aria-label="Remah roti"><a href="../../">Beranda</a> › <a href="../">Lab Virtual</a> › <span aria-current="page">Forward–Reverse & Sequence</span></nav>
+  <h1>Forward–Reverse & Sequence</h1>
+  <p>Tombol bekerja selama ditahan, seperti tombol tekan sungguhan. Pada mode forward–reverse kamu bisa melepas interlock untuk melihat bahayanya. Terkait <a href="../../modul/14-sequence-interlock/">Pertemuan 14</a>.</p>
+  <div class="pilihan" id="tab" style="margin-bottom:12px"><button type="button" class="aktif" data-mode="fr">Forward–Reverse</button><button type="button" data-mode="seq">Sequence 2 motor</button></div>
+  <div class="lab-tata">
+    <div>
+      <div id="conv3d" style="height:380px"></div>
+      <p class="keterangan-3d">Conveyor digerakkan motor M1 (mode sequence: conveyor = M1).</p>
+    </div>
+    <div class="panel-kontrol">
+      <div id="panelFR" class="panel-kontrol">
+        <div class="kartu">
+          <div class="tombol-panel" style="align-items:center">
+            <button id="bS1" type="button" class="tbl-fisik hijau">MAJU</button>
+            <button id="bS2" type="button" class="tbl-fisik hijau" style="background:#1e7a3b">MUNDUR</button>
+            <button id="bS0" type="button" class="tbl-fisik merah">STOP</button>
+          </div>
+          <p style="margin-bottom:0"><button id="btnIlk" type="button" class="saklar" aria-pressed="true"><i></i> Interlock terpasang</button>
+            <button id="bBersama" type="button" class="btn kecil garis">Tekan MAJU + MUNDUR bersamaan</button>
+            <button id="btnResetQ" type="button" class="btn kecil aksen" hidden>Reset Q1</button></p>
+        </div>
+        <div class="status-grid"><div><span>Conveyor</span><b id="stArah">–</b></div><div><span>Kontaktor</span><b id="stK">–</b></div><div><span>Q1</span><b id="stQ">–</b></div></div>
+      </div>
+      <div id="panelSeq" class="panel-kontrol" hidden>
+        <div class="kartu">
+          <div class="tombol-panel" style="align-items:center">
+            <button id="qS1" type="button" class="tbl-fisik hijau" style="font-size:.7rem">START M1</button>
+            <button id="qS2" type="button" class="tbl-fisik hijau" style="font-size:.7rem;background:#1e7a3b">START M2</button>
+            <button id="qS3" type="button" class="tbl-fisik merah" style="font-size:.7rem;background:#a3161e">STOP M2</button>
+            <button id="qS0" type="button" class="tbl-fisik merah" style="font-size:.7rem">STOP SEMUA</button>
+          </div>
+        </div>
+        <div class="status-grid"><div><span>M1 (hilir/pompa pelumas)</span><b id="stM1">–</b></div><div><span>M2 (hulu/spindel)</span><b id="stM2">–</b></div></div>
+        <svg viewBox="0 0 300 90" class="svg-rangkaian" aria-hidden="true"><circle cx="70" cy="45" r="30" fill="#fff" stroke="#1b2430" stroke-width="2"/><line id="rotS1" data-cx="70" data-cy="45" x1="70" y1="45" x2="70" y2="18" stroke="#14589e" stroke-width="3"/><text x="58" y="88" font-size="12" font-weight="700">M1</text>
+          <circle cx="220" cy="45" r="30" fill="#fff" stroke="#1b2430" stroke-width="2"/><line id="rotS2" data-cx="220" data-cy="45" x1="220" y1="45" x2="220" y2="18" stroke="#14589e" stroke-width="3"/><text x="208" y="88" font-size="12" font-weight="700">M2</text></svg>
+      </div>
+      <div class="kartu">
+        <h2 style="margin-top:0">Tantangan <span id="skor" class="lencana"></span></h2>
+        <ol id="tugas" class="tantangan"></ol>
+      </div>
+    </div>
+  </div>
+  <div class="grid grid-2" style="margin-top:18px">
+    <section class="kartu" id="diagramFR"><h2 style="margin-top:0">Rangkaian kontrol</h2><svg id="kontrolFR" class="diagram" viewBox="0 0 560 280" role="img" aria-label="Rangkaian kontrol forward reverse">
+  <text x="24" y="22" font-weight="700">L</text><text x="525" y="22" font-weight="700">N</text>
+  <line x1="30" y1="28" x2="30" y2="262" stroke="#b91c1c" stroke-width="3"/><line x1="530" y1="28" x2="530" y2="262" stroke="#1f64c8" stroke-width="3"/>
+  <line x1="30" y1="70" x2="50" y2="70" stroke="#b91c1c" stroke-width="3"/>
+  <circle cx="50" cy="70" r="3" fill="#1b2430" class=""/><circle cx="90" cy="70" r="3" fill="#1b2430" class=""/><line x1="88" y1="60" x2="88" y2="70" stroke="#1b2430" stroke-width="2" class=""/><line id="cS0" class="kontak " x1="50" y1="70" x2="88" y2="70"/><text x="44" y="52">S0 STOP</text>
+  <path class="kawat" data-seg="s0" d="M90,70 H130 M110,70 V190 H130 M110,70 V115 H130 M110,190 V235 H130"/>
+  <circle cx="130" cy="70" r="3" fill="#1b2430" class=""/><circle cx="170" cy="70" r="3" fill="#1b2430" class=""/><line id="cS1" class="kontak " x1="130" y1="70" x2="168" y2="70"/><text x="124" y="52">S1 MAJU</text>
+  <circle cx="130" cy="115" r="3" fill="#1b2430" class=""/><circle cx="170" cy="115" r="3" fill="#1b2430" class=""/><line id="cK1a" class="kontak " x1="130" y1="115" x2="168" y2="115"/><text x="126" y="135" class="label-kecil">K1 13-14</text>
+  <path class="kawat" data-seg="s1" d="M170,70 H200"/><path class="kawat" data-seg="k13" d="M170,115 H200 V70"/>
+  <path class="kawat" data-seg="b1" d="M200,70 H230"/>
+  <circle cx="230" cy="70" r="3" fill="#1b2430" class="ilk"/><circle cx="270" cy="70" r="3" fill="#1b2430" class="ilk"/><line x1="268" y1="60" x2="268" y2="70" stroke="#1b2430" stroke-width="2" class="ilk"/><line id="cK2nc" class="kontak ilk" x1="230" y1="70" x2="268" y2="70"/><text x="222" y="52" class="ilk">K2 21-22</text>
+  <line class="jumper-ilk" x1="230" y1="70" x2="270" y2="70" stroke="#c8202a" stroke-width="3" stroke-dasharray="5 4" style="display:none"/><text class="jumper-ilk label-kecil" x="216" y="52" style="display:none;fill:#c8202a">interlock dilepas</text>
+  <path class="kawat" data-seg="c1" d="M270,70 H330 M370,70 H530"/>
+  <rect id="koilK1" class="komp koil" x="330" y="58" width="40" height="24" rx="3"/><text x="340" y="75" font-weight="700">K1</text><text x="384" y="62" class="label-kecil">MAJU</text>
+  <circle cx="130" cy="190" r="3" fill="#1b2430" class=""/><circle cx="170" cy="190" r="3" fill="#1b2430" class=""/><line id="cS2" class="kontak " x1="130" y1="190" x2="168" y2="190"/><text x="124" y="172">S2 MUNDUR</text>
+  <circle cx="130" cy="235" r="3" fill="#1b2430" class=""/><circle cx="170" cy="235" r="3" fill="#1b2430" class=""/><line id="cK2a" class="kontak " x1="130" y1="235" x2="168" y2="235"/><text x="126" y="255" class="label-kecil">K2 13-14</text>
+  <path class="kawat" data-seg="s2" d="M170,190 H200"/><path class="kawat" data-seg="k23" d="M170,235 H200 V190"/>
+  <path class="kawat" data-seg="b2" d="M200,190 H230"/>
+  <circle cx="230" cy="190" r="3" fill="#1b2430" class="ilk"/><circle cx="270" cy="190" r="3" fill="#1b2430" class="ilk"/><line x1="268" y1="180" x2="268" y2="190" stroke="#1b2430" stroke-width="2" class="ilk"/><line id="cK1nc" class="kontak ilk" x1="230" y1="190" x2="268" y2="190"/><text x="222" y="172" class="ilk">K1 21-22</text>
+  <line class="jumper-ilk" x1="230" y1="190" x2="270" y2="190" stroke="#c8202a" stroke-width="3" stroke-dasharray="5 4" style="display:none"/>
+  <path class="kawat" data-seg="c2" d="M270,190 H330 M370,190 H530"/>
+  <rect id="koilK2" class="komp koil" x="330" y="178" width="40" height="24" rx="3"/><text x="340" y="195" font-weight="700">K2</text><text x="384" y="182" class="label-kecil">MUNDUR</text>
+</svg><div style="margin-top:10px"><svg id="kontrolSeq" class="diagram" viewBox="0 0 560 290" role="img" aria-label="Rangkaian kontrol sequence dua motor">
+  <text x="24" y="22" font-weight="700">L</text><text x="525" y="22" font-weight="700">N</text>
+  <line x1="30" y1="28" x2="30" y2="272" stroke="#b91c1c" stroke-width="3"/><line x1="530" y1="28" x2="530" y2="272" stroke="#1f64c8" stroke-width="3"/>
+  <line x1="30" y1="70" x2="50" y2="70" stroke="#b91c1c" stroke-width="3"/>
+  <circle cx="50" cy="70" r="3" fill="#1b2430" class=""/><circle cx="90" cy="70" r="3" fill="#1b2430" class=""/><line x1="88" y1="60" x2="88" y2="70" stroke="#1b2430" stroke-width="2" class=""/><line id="dS0" class="kontak " x1="50" y1="70" x2="88" y2="70"/><text x="40" y="52">S0 STOP</text>
+  <path class="kawat" data-seg="q0" d="M90,70 H130 M110,70 V115 H130 M110,70 V200 H130"/>
+  <circle cx="130" cy="70" r="3" fill="#1b2430" class=""/><circle cx="170" cy="70" r="3" fill="#1b2430" class=""/><line id="dS1" class="kontak " x1="130" y1="70" x2="168" y2="70"/><text x="118" y="52">S1 START M1</text>
+  <circle cx="130" cy="115" r="3" fill="#1b2430" class=""/><circle cx="170" cy="115" r="3" fill="#1b2430" class=""/><line id="dK1" class="kontak " x1="130" y1="115" x2="168" y2="115"/><text x="126" y="135" class="label-kecil">K1 13-14</text>
+  <path class="kawat" data-seg="q1" d="M170,70 H200"/><path class="kawat" data-seg="km1" d="M170,115 H200 V70"/>
+  <path class="kawat" data-seg="c1" d="M200,70 H330 M370,70 H530"/>
+  <rect id="koilS1" class="komp koil" x="330" y="58" width="40" height="24" rx="3"/><text x="340" y="75" font-weight="700">K1</text><text x="380" y="62" class="label-kecil">M1</text>
+  <circle cx="130" cy="200" r="3" fill="#1b2430" class=""/><circle cx="170" cy="200" r="3" fill="#1b2430" class=""/><line id="dK1no" class="kontak " x1="130" y1="200" x2="168" y2="200"/><text x="118" y="182" class="label-kecil">K1 23-24 (NO)</text>
+  <path class="kawat" data-seg="k1no" d="M170,200 H190"/>
+  <circle cx="190" cy="200" r="3" fill="#1b2430" class=""/><circle cx="230" cy="200" r="3" fill="#1b2430" class=""/><line x1="228" y1="190" x2="228" y2="200" stroke="#1b2430" stroke-width="2" class=""/><line id="dS3" class="kontak " x1="190" y1="200" x2="228" y2="200"/><text x="186" y="182" class="label-kecil">S3 STOP M2</text>
+  <path class="kawat" data-seg="q3" d="M230,200 H250 M240,200 V245 H250"/>
+  <circle cx="250" cy="200" r="3" fill="#1b2430" class=""/><circle cx="290" cy="200" r="3" fill="#1b2430" class=""/><line id="dS2" class="kontak " x1="250" y1="200" x2="288" y2="200"/><text x="246" y="182" class="label-kecil">S2 START M2</text>
+  <circle cx="250" cy="245" r="3" fill="#1b2430" class=""/><circle cx="290" cy="245" r="3" fill="#1b2430" class=""/><line id="dK2" class="kontak " x1="250" y1="245" x2="288" y2="245"/><text x="246" y="265" class="label-kecil">K2 13-14</text>
+  <path class="kawat" data-seg="q2" d="M290,200 H320"/><path class="kawat" data-seg="km2" d="M290,245 H320 V200"/>
+  <path class="kawat" data-seg="c2" d="M320,200 H380 M420,200 H530"/>
+  <rect id="koilS2" class="komp koil" x="380" y="188" width="40" height="24" rx="3"/><text x="390" y="205" font-weight="700">K2</text><text x="430" y="192" class="label-kecil">M2</text>
+</svg></div></section>
+    <section class="kartu"><h2 style="margin-top:0">Rangkaian daya (forward–reverse)</h2><svg id="dayaFR" class="diagram" viewBox="0 0 440 300" role="img" aria-label="Rangkaian daya forward reverse">
+  <text x="102" y="16" font-weight="700">L1</text><text x="152" y="16" font-weight="700">L2</text><text x="202" y="16" font-weight="700">L3</text>
+  <path class="kawat" data-seg="q" d="M110,22 V110 M160,22 V110 M210,22 V110 M110,90 H280 V110 M160,82 H330 V110 M210,74 H380 V110"/>
+  <text x="20" y="60" class="label-kecil">Q1 (setelah MCB)</text>
+  <circle cx="110" cy="110" r="3"/><circle cx="110" cy="140" r="3"/><line id="pK1a" class="kontak" x1="110" y1="110" x2="110" y2="138"/><circle cx="160" cy="110" r="3"/><circle cx="160" cy="140" r="3"/><line id="pK1b" class="kontak" x1="160" y1="110" x2="160" y2="138"/><circle cx="210" cy="110" r="3"/><circle cx="210" cy="140" r="3"/><line id="pK1c" class="kontak" x1="210" y1="110" x2="210" y2="138"/><text x="222" y="132" font-weight="700">K1</text>
+  <circle cx="280" cy="110" r="3"/><circle cx="280" cy="140" r="3"/><line id="pK2a" class="kontak" x1="280" y1="110" x2="280" y2="138"/><circle cx="330" cy="110" r="3"/><circle cx="330" cy="140" r="3"/><line id="pK2b" class="kontak" x1="330" y1="110" x2="330" y2="138"/><circle cx="380" cy="110" r="3"/><circle cx="380" cy="140" r="3"/><line id="pK2c" class="kontak" x1="380" y1="110" x2="380" y2="138"/><text x="392" y="132" font-weight="700">K2</text>
+  <path class="kawat" data-seg="pk1" d="M110,140 V200 M160,140 V200 M210,140 V200"/>
+  <path class="kawat" data-seg="pk2" d="M280,140 V170 H210 V200 M330,140 V178 H160 V200 M380,140 V186 H110 V200"/>
+  <text x="290" y="215" class="label-kecil" style="fill:#c8202a">K2 menukar L1 ↔ L3</text>
+  <path class="kawat" data-seg="m" d="M110,200 V232 L140,250 M160,200 V226 M210,200 V232 L180,250"/>
+  <circle id="motorFR" class="komp motor" cx="160" cy="255" r="28"/><text x="146" y="261" font-weight="700">M 3~</text>
+</svg></section>
+  </div>
+  <section class="kartu" style="margin-top:18px"><h2 style="margin-top:0">Log urutan kerja</h2><div id="log" class="log" aria-live="polite"></div></section>
+</main>
+</body>
+</html>
