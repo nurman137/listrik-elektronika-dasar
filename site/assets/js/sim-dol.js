@@ -206,11 +206,13 @@ function tekanStart(on) {
     if (!st.f2) log("F2 OFF – rangkaian kontrol tidak bertegangan, tidak terjadi apa-apa.");
     else if (st.trip) log("TOR masih trip – kontak 95-96 terbuka, K1 tidak dapat menarik. Reset TOR dulu.");
   } else if (st.k1) log("S2 dilepas – K1 tetap menarik melalui kontak 13-14 (<b>self-holding</b>).");
+  langkah(0); // proses segera agar tekanan singkat tidak terlewat
 }
 function tekanStop(on) {
   if (on === st.stop) return;
   st.stop = on;
   if (on) log("S1 <b>STOP</b> (NC) ditekan – jalur ke kumparan K1 terputus.");
+  langkah(0);
 }
 function pasangTombol(el, fn) {
   el.addEventListener("pointerdown", (e) => { e.preventDefault(); try { el.setPointerCapture(e.pointerId); } catch { /* sintetis */ } fn(true); });
