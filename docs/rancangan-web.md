@@ -23,7 +23,7 @@
 |---|---|---|
 | Hosting | GitHub Pages | Gratis, langsung dari repo ini |
 | Halaman | HTML statis (bisa dengan generator statis sederhana) | Satu template untuk 16 modul |
-| Viewer 3D sederhana | `<model-viewer>` (Google) | Putar/zoom model, putar klip animasi, *hotspot* label, AR di HP |
+| Viewer 3D sederhana | Three.js (penampil buatan sendiri, `viewer3d.js`) | Putar/zoom model, putar klip animasi, label bagian, tembus pandang. AR (`<model-viewer>`) dipertimbangkan di tahap 3 |
 | Simulasi 3D interaktif | Three.js | Untuk yang butuh logika: tombol START menggerakkan kontaktor, motor berputar, dsb. |
 | Simulasi 2D | SVG + JavaScript | Rangkaian, grafik sinus, diagram kontrol (ringan, jelas untuk diagram) |
 | Video animasi | MP4/WebM hasil render Blender | Animasi berat (medan putar, aliran elektron) + cadangan untuk HP lemah |
@@ -222,7 +222,7 @@ Keterangan kolom aset: **[3D]** model .glb interaktif, **[Anim]** klip animasi d
 ### Pertemuan 8 — UTS
 Halaman kisi-kisi (pertemuan 1–7), latihan soal mode ujian, aturan ujian. Tanpa aset 3D baru.
 
-### Pertemuan 9 — Kemagnetan, Elektromagnetisme & Pengantar Motor Listrik *(usulan)*
+### Pertemuan 9 — Kemagnetan, Elektromagnetisme & Pengantar Motor Listrik *(disetujui)*
 > Di RPS, baris pertemuan 9 hanya berisi "5%". Usulan ini menjembatani komponen (P7) ke motor (P10).
 - **Materi:** magnet & medan magnet; elektromagnet; gaya pada penghantar berarus (kaidah tangan kiri); induksi (kaidah tangan kanan); bagian umum motor listrik (stator, rotor, bearing, kipas); membaca nameplate secara umum.
 - **Aset:**
@@ -384,8 +384,8 @@ listrik-elektronika-dasar/
 
 ## 10. Hal yang Perlu Dikonfirmasi
 
-1. **Pertemuan 9** — setuju diisi "Kemagnetan, Elektromagnetisme & Pengantar Motor Listrik"?
-2. **Siapa membuat model Blender** — Ibu sendiri, mahasiswa (bisa jadi bagian PBL), atau dibuatkan? (Saya dapat menyiapkan skrip Python Blender untuk model sederhana, tetapi model detail sebaiknya dimodelkan manual.)
+1. ~~**Pertemuan 9**~~ — disetujui: "Kemagnetan, Elektromagnetisme & Pengantar Motor Listrik".
+2. ~~**Siapa membuat model Blender**~~ — dibuat oleh Claude melalui skrip Python Blender (`assets-src/blender/`).
 3. **Rekap nilai kuis** — cukup di browser, atau dikirim ke Google Form/Sheets?
 4. **Bahan yang sudah ada** — slide, soal, video yang ingin dimasukkan.
 5. **Nama/identitas web** dan apakah logo kampus boleh dipakai.

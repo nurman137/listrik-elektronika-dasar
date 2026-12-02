@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latihan | Lab Listrik Virtual</title>
+<meta name="description" content="Latihan soal per pertemuan, kisi-kisi UTS dan UAS.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script type="module" src="../assets/js/site.js"></script>
+<script type="module">
+  import { h, url, progres } from "../assets/js/site.js";
+  import { MODUL } from "../assets/js/data-modul.js";
+  import { renderKuis } from "../assets/js/kuis.js";
+  const sel = document.getElementById("pilih");
+  const wadah = document.getElementById("kuis");
+  const tbody = document.getElementById("rekap");
+  for (const m of MODUL) {
+    if (m.jenis === "ujian") continue;
+    sel.append(h("option", { value: m.no }, `P${m.no} – ${m.judul}`));
+    const p = progres.modul(m.no);
+    tbody.append(h("tr", {}, h("td", {}, `P${m.no}`), h("td", {}, h("a", { href: url(`modul/${m.slug}/#kuis`) }, m.judul)),
+      h("td", {}, p.skor !== undefined ? String(p.skor) : "–"), h("td", {}, p.selesai ? "✔" : "")));
+  }
+  // Campuran: ambil 2 soal acak dari setiap modul yang dipilih
+  function campur(daftarNo) {
+    const soal = [];
+    for (const no of daftarNo) {
+      const m = MODUL.find((x) => x.no === no);
+      const acak = [...m.kuis].sort(() => Math.random() - 0.5).slice(0, 2);
+      soal.push(...acak);
+    }
+    return soal;
+  }
+  function tampil() {
+    const v = sel.value;
+    if (v === "uts") renderKuis(wadah, campur([1, 2, 3, 4, 5, 6, 7]));
+    else if (v === "uas") renderKuis(wadah, campur([9, 10, 11, 12, 13, 14, 15]));
+    else { const m = MODUL.find((x) => x.no === Number(v)); renderKuis(wadah, m.kuis, { noModul: m.no }); }
+  }
+  sel.addEventListener("change", tampil);
+  tampil();
+</script>
+</head>
+<body data-root="../">
+<main class="wadah">
+  <nav class="remah" aria-label="Remah roti"><a href="../">Beranda</a> › <span aria-current="page">Latihan</span></nav>
+  <h1>Latihan Soal</h1>
+  <p>Pilih paket latihan. Soal hitungan memakai angka acak – tekan “Soal baru” untuk berlatih lagi. Kisi-kisi lengkap ada di halaman <a href="../modul/08-uts/">UTS</a> dan <a href="../modul/16-uas/">UAS</a>.</p>
+  <div class="grid" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px">
+    <section class="kartu">
+      <label for="pilih"><b>Paket latihan</b></label>
+      <select id="pilih" style="display:block;width:100%;margin:6px 0 16px;padding:8px;border-radius:8px;border:1px solid #d9e0e8;font:inherit">
+        <option value="uts">Latihan campuran UTS (P1–P7, 14 soal)</option>
+        <option value="uas">Latihan campuran UAS (P9–P15, 14 soal)</option>
+      </select>
+      <div id="kuis"></div>
+    </section>
+    <section class="kartu" style="align-self:start">
+      <h2 style="margin-top:0">Rekap skor kuis</h2>
+      <div class="tabel-gulir"><table><thead><tr><th>P</th><th>Modul</th><th>Skor</th><th>Selesai</th></tr></thead><tbody id="rekap"></tbody></table></div>
+      <p class="keterangan-3d">Bank soal mode ujian berwaktu direncanakan pada tahap 3.</p>
+    </section>
+  </div>
+</main>
+<style>@media (max-width: 860px) { main .grid[style] { grid-template-columns: 1fr !important; } }</style>
+</body>
+</html>

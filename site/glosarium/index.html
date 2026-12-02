@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glosarium | Lab Listrik Virtual</title>
+<meta name="description" content="Glosarium istilah listrik dan elektronika dasar (Indonesia–Inggris).">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script type="module" src="../assets/js/site.js"></script>
+<script type="module">
+  import { h } from "../assets/js/site.js";
+  const G = [
+    ["Arus (I)", "Current", "Aliran muatan listrik; satuan ampere (A)."],
+    ["Tegangan (V)", "Voltage", "Beda potensial listrik; satuan volt (V)."],
+    ["Resistansi (R)", "Resistance", "Hambatan terhadap arus; satuan ohm (Ω)."],
+    ["Daya (P)", "Power", "Laju penggunaan energi; P = V × I; satuan watt (W)."],
+    ["Energi", "Energy", "Daya × waktu; ditagih PLN dalam kWh."],
+    ["AC", "Alternating current", "Arus bolak-balik; PLN 50 Hz."],
+    ["DC", "Direct current", "Arus searah, misalnya baterai dan catu daya 24 V."],
+    ["Nilai rms", "Root mean square", "Nilai efektif tegangan/arus AC; 220 V rms ≈ 311 V puncak."],
+    ["Fasa (L)", "Line / phase", "Penghantar bertegangan terhadap tanah."],
+    ["Netral (N)", "Neutral", "Penghantar kembali arus beban, dibumikan di sumber."],
+    ["Pembumian (PE)", "Protective earth / grounding", "Penghantar pengaman yang menghubungkan bodi logam ke tanah."],
+    ["Hubung singkat", "Short circuit", "Fasa terhubung langsung ke netral/fasa lain/tanah dengan resistansi sangat kecil."],
+    ["Beban lebih", "Overload", "Arus sedikit di atas nominal dalam waktu lama."],
+    ["MCB", "Miniature circuit breaker", "Pemutus otomatis untuk beban lebih dan hubung singkat."],
+    ["ELCB/RCCB/RCD", "Residual current device", "Pemutus saat ada arus bocor (selisih arus L dan N), umumnya 30 mA."],
+    ["Sekring", "Fuse", "Pengaman lebur sekali pakai."],
+    ["PUIL", "–", "Persyaratan Umum Instalasi Listrik, standar instalasi di Indonesia."],
+    ["LOTO", "Lock out tag out", "Prosedur mengunci dan memberi label sumber energi sebelum perbaikan."],
+    ["Multimeter", "Multimeter", "Alat ukur tegangan, arus, resistansi, dan continuity."],
+    ["Continuity", "Continuity", "Uji sambungan; berbunyi bila jalur tersambung."],
+    ["Tang ampere", "Clamp meter", "Alat ukur arus AC tanpa memutus rangkaian."],
+    ["Rangkaian seri", "Series circuit", "Komponen tersambung berurutan dalam satu jalur."],
+    ["Rangkaian paralel", "Parallel circuit", "Komponen tersambung pada dua titik yang sama (bercabang)."],
+    ["Diode", "Diode", "Komponen yang mengalirkan arus satu arah."],
+    ["LED", "Light emitting diode", "Diode yang memancarkan cahaya."],
+    ["Transistor", "Transistor", "Komponen semikonduktor sebagai saklar/penguat."],
+    ["Relay", "Relay", "Saklar yang digerakkan elektromagnet."],
+    ["Kontaktor", "Contactor", "Saklar elektromagnetik untuk beban daya besar seperti motor."],
+    ["Kumparan A1–A2", "Coil", "Terminal kumparan kontaktor."],
+    ["Kontak NO", "Normally open", "Kontak yang terbuka dalam keadaan normal."],
+    ["Kontak NC", "Normally closed", "Kontak yang tertutup dalam keadaan normal."],
+    ["TOR", "Thermal overload relay", "Pengaman motor dari beban lebih berbasis bimetal."],
+    ["Bimetal", "Bimetal strip", "Dua logam berbeda muai yang melengkung saat panas."],
+    ["Self-holding", "Latching / holding circuit", "Rangkaian pengunci memakai kontak bantu NO kontaktor."],
+    ["Interlock", "Interlock", "Pengunci agar dua kontaktor tidak aktif bersamaan."],
+    ["Sequence", "Sequence", "Urutan kerja beban yang dipaksakan oleh rangkaian kontrol."],
+    ["DOL", "Direct-on-line", "Starter yang menghubungkan motor langsung ke tegangan penuh."],
+    ["Stator", "Stator", "Bagian motor yang diam."],
+    ["Rotor", "Rotor", "Bagian motor yang berputar."],
+    ["Rotor sangkar", "Squirrel cage rotor", "Rotor berupa batang-batang yang dihubung singkat cincin ujung."],
+    ["Medan putar", "Rotating magnetic field", "Medan magnet berputar yang dihasilkan arus 3 fasa."],
+    ["Kecepatan sinkron", "Synchronous speed", "n_s = 120 f / p."],
+    ["Slip", "Slip", "Selisih relatif kecepatan sinkron dan rotor."],
+    ["Hubung bintang (Y)", "Star connection", "Ujung belitan U2, V2, W2 disatukan."],
+    ["Hubung segitiga (Δ)", "Delta connection", "Belitan disambung membentuk loop tertutup."],
+    ["Papan nama", "Nameplate", "Pelat data teknik motor."],
+    ["Faktor daya (cos φ)", "Power factor", "Perbandingan daya aktif dan daya semu."],
+    ["Kapasitor", "Capacitor", "Komponen penyimpan muatan; pada motor 1 fasa untuk menggeser fasa."],
+    ["Saklar sentrifugal", "Centrifugal switch", "Saklar yang memutus belitan bantu saat motor mencapai putaran tertentu."],
+    ["Troubleshooting", "Troubleshooting / fault finding", "Proses sistematis menemukan dan memperbaiki gangguan."],
+    ["Single phasing", "Single phasing", "Motor 3 fasa kehilangan satu fasa."],
+  ].sort((a, b) => a[0].localeCompare(b[0], "id"));
+  const tb = document.getElementById("daftarIstilah");
+  const cari = document.getElementById("cari");
+  function tampil() {
+    const q = cari.value.trim().toLowerCase();
+    tb.replaceChildren(...G.filter((g) => !q || g.join(" ").toLowerCase().includes(q))
+      .map(([id, en, d]) => h("tr", {}, h("td", {}, h("b", {}, id)), h("td", {}, h("i", {}, en)), h("td", {}, d))));
+    document.getElementById("jumlah").textContent = `${tb.children.length} istilah`;
+  }
+  cari.addEventListener("input", tampil);
+  tampil();
+</script>
+</head>
+<body data-root="../">
+<main class="wadah">
+  <nav class="remah" aria-label="Remah roti"><a href="../">Beranda</a> › <span aria-current="page">Glosarium</span></nav>
+  <h1>Glosarium</h1>
+  <p><label for="cari">Cari istilah (Indonesia atau Inggris):</label>
+    <input id="cari" type="search" placeholder="mis. kontaktor, overload, slip" style="display:block;width:min(420px,100%);padding:10px;border-radius:10px;border:1px solid #d9e0e8;font:inherit;margin-top:6px"></p>
+  <p id="jumlah" class="keterangan-3d"></p>
+  <div class="tabel-gulir"><table><thead><tr><th>Istilah</th><th>Inggris</th><th>Arti</th></tr></thead><tbody id="daftarIstilah"></tbody></table></div>
+</main>
+</body>
+</html>

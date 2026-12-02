@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peta Belajar | Lab Listrik Virtual</title>
+<meta name="description" content="Peta 16 pertemuan dan progres capaian pembelajaran (CPMK).">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script type="module" src="../assets/js/site.js"></script>
+<script type="module">
+  import { h, url, progres } from "../assets/js/site.js";
+  import { MODUL, CPMK } from "../assets/js/data-modul.js";
+  const p = progres.baca().modul;
+  // progres CPMK = rata-rata status selesai modul yang memetakan ke CPMK tsb
+  const wadahC = document.getElementById("cpmk");
+  for (const [c, teks] of Object.entries(CPMK)) {
+    const terkait = MODUL.filter((m) => m.jenis === "modul" && m.cpmk.includes(Number(c)));
+    const sel = terkait.filter((m) => p[m.no]?.selesai).length;
+    const pct = Math.round((sel / terkait.length) * 100);
+    wadahC.append(h("div", { class: "cpmk-baris", title: teks },
+      h("b", {}, `CPMK ${c}`), h("div", { class: "batang", role: "progressbar", "aria-valuenow": pct, "aria-valuemin": 0, "aria-valuemax": 100, "aria-label": `CPMK ${c}` }, h("i", { style: `width:${pct}%` })),
+      h("span", {}, `${pct}%`)));
+    wadahC.append(h("p", { class: "keterangan-3d", style: "margin:-4px 0 10px 80px" }, `${teks} (P${terkait.map((m) => m.no).join(", P")})`));
+  }
+  const lini = document.getElementById("lini");
+  let sedangDitandai = false;
+  for (const m of MODUL) {
+    const s = p[m.no] || {};
+    let kelas = m.jenis === "ujian" ? "ujian" : s.selesai ? "selesai" : "";
+    if (!kelas && !sedangDitandai) { kelas = "sedang"; sedangDitandai = true; }
+    const status = m.jenis === "ujian" ? h("span", { class: "lencana aksen" }, "Ujian")
+      : s.selesai ? h("span", { class: "lencana hijau" }, `✔ Selesai · skor ${s.skor}`)
+      : s.dibuka ? h("span", { class: "lencana aksen" }, "Sedang dipelajari") : h("span", { class: "lencana abu" }, "Belum dibuka");
+    lini.append(h("li", { class: kelas },
+      h("span", { class: "titik" }, m.no),
+      h("div", { class: "kartu" },
+        h("h3", {}, h("a", { href: url(`modul/${m.slug}/`) }, m.judul)),
+        h("p", { style: "margin:0 0 6px;color:#4a5566" }, m.ringkas),
+        status, " ", ...m.cpmk.map((c) => h("span", { class: "lencana", title: CPMK[c] }, `CPMK ${c}`)))));
+  }
+  document.getElementById("hapus").addEventListener("click", () => {
+    if (confirm("Hapus semua progres belajar di perangkat ini?")) { progres.hapus(); location.reload(); }
+  });
+</script>
+</head>
+<body data-root="../">
+<main class="wadah">
+  <nav class="remah" aria-label="Remah roti"><a href="../">Beranda</a> › <span aria-current="page">Peta Belajar</span></nav>
+  <h1>Peta Belajar</h1>
+  <p>16 pertemuan, masing-masing 4 sesi (1 sesi teori + 2 sesi kegiatan terapan sesuai RPS). Status “selesai” muncul setelah kuis pertemuan mendapat nilai ≥ 70. Progres disimpan di browser perangkat ini (tanpa login).</p>
+  <div class="grid" style="grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px">
+    <section class="kartu" style="align-self:start">
+      <h2 style="margin-top:0">Capaian pembelajaran (CPMK)</h2>
+      <div id="cpmk"></div>
+      <button id="hapus" type="button" class="btn kecil garis">Hapus progres</button>
+    </section>
+    <section>
+      <h2 style="margin-top:0">Garis waktu pertemuan</h2>
+      <ol id="lini" class="lini"></ol>
+    </section>
+  </div>
+</main>
+<style>@media (max-width: 860px) { main .grid[style] { grid-template-columns: 1fr !important; } }</style>
+</body>
+</html>

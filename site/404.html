@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halaman tidak ditemukan | Lab Listrik Virtual</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #0b3c6f; color: #fff; display: grid; place-items: center; min-height: 100vh; margin: 0; text-align: center; }
+  a { color: #f5a400; font-weight: 700; }
+  b { font-size: 4rem; display: block; }
+</style>
+</head>
+<body>
+  <div>
+    <b>⚡ 404</b>
+    <p>Rangkaian terputus – halaman tidak ditemukan.</p>
+    <p><a href="javascript:history.back()">← Kembali</a> · <a id="beranda" href="/">Ke beranda</a></p>
+  </div>
+  <script>
+    // Situs proyek GitHub Pages berada di /<nama-repo>/
+    const seg = location.pathname.split("/").filter(Boolean)[0];
+    if (location.hostname.endsWith("github.io") && seg) document.getElementById("beranda").href = "/" + seg + "/";
+  </script>
+</body>
+</html>

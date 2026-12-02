@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulator DOL | Lab Listrik Virtual</title>
+<meta name="description" content="Simulator starter Direct-On-Line: panel 3D, rangkaian daya dan kontrol yang menyala sesuai jalur arus, self-holding, dan overload.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="importmap">{"imports":{"three":"../../assets/vendor/three/three.module.js","three/addons/":"../../assets/vendor/three/addons/"}}</script>
+<script type="module" src="../../assets/js/site.js"></script>
+<script type="module" src="../../assets/js/sim-dol.js"></script>
+</head>
+<body data-root="../../">
+<main class="wadah">
+  <nav class="remah" aria-label="Remah roti"><a href="../../">Beranda</a> › <a href="../">Lab Virtual</a> › <span aria-current="page">Simulator DOL</span></nav>
+  <h1>Simulator Starter DOL</h1>
+  <p>Operasikan panel starter Direct-On-Line. Jalur yang bertegangan menyala merah pada diagram, dan log menjelaskan setiap kejadian. Kamu juga bisa mengklik tuas MCB, tombol START/STOP, dan tombol RESET langsung pada model 3D. Terkait <a href="../../modul/12-komponen-kontrol/">Pertemuan 12</a>, <a href="../../modul/13-dol-starter/">13</a>, dan <a href="../../modul/15-troubleshooting-pbl/">15</a>.</p>
+
+  <div class="lab-tata">
+    <div>
+      <div id="dol3d" style="height:470px"></div>
+      <p class="keterangan-3d">Panel: Q1 (MCB 3 kutub), F2 (MCB kontrol), K1 (kontaktor), F3 (TOR), X1 (terminal). Kanan: stasiun tombol & lampu. Bawah: motor M1.</p>
+    </div>
+    <div class="panel-kontrol">
+      <div class="kartu">
+        <h2 style="margin-top:0">Panel kendali</h2>
+        <div class="pilihan" style="margin-bottom:12px">
+          <button id="btnQ1" type="button" class="saklar" aria-pressed="false"><i></i> Q1 (daya)</button>
+          <button id="btnF2" type="button" class="saklar" aria-pressed="false"><i></i> F2 (kontrol)</button>
+        </div>
+        <div class="tombol-panel" style="align-items:center">
+          <button id="btnStart" type="button" class="tbl-fisik hijau" aria-label="Tombol START (tahan untuk menekan)">START</button>
+          <button id="btnStop" type="button" class="tbl-fisik merah" aria-label="Tombol STOP (tahan untuk menekan)">STOP</button>
+          <button id="btnReset" type="button" class="tbl-fisik biru" aria-label="Tombol RESET TOR">RESET</button>
+          <button id="btnOL" type="button" class="saklar" aria-pressed="false"><i></i> Beban lebih</button>
+        </div>
+        <p class="keterangan-3d">Tombol START/STOP bekerja selama ditahan, seperti tombol tekan sungguhan.</p>
+      </div>
+      <div class="status-grid">
+        <div id="stMotor"><span>Motor M1</span><b>–</b></div>
+        <div id="stK1"><span>Kontaktor K1</span><b>–</b></div>
+        <div id="stI"><span>Arus motor</span><b>–</b></div>
+        <div id="stTOR"><span>TOR F3</span><b>–</b></div>
+        <div id="stH1"><span>Lampu H1 JALAN</span><b>–</b></div>
+        <div id="stH2"><span>Lampu H2 OVERLOAD</span><b>–</b></div>
+      </div>
+      <div>
+        <small>Suhu bimetal TOR</small>
+        <div class="batang"><i id="panas" style="width:0;background:linear-gradient(90deg,#f5a400,#c8202a)"></i></div>
+      </div>
+      <p><button id="btnUlang" type="button" class="btn kecil garis">↻ Atur ulang simulator</button></p>
+    </div>
+  </div>
+
+  <div class="grid grid-2" style="margin-top:18px">
+    <section class="kartu">
+      <h2 style="margin-top:0">Rangkaian kontrol</h2>
+      <svg id="kontrol" class="diagram" viewBox="0 0 560 280" role="img" aria-label="Diagram rangkaian kontrol DOL">
+        <text x="24" y="22" font-weight="700">L</text><text x="525" y="22" font-weight="700">N</text>
+        <line x1="30" y1="28" x2="30" y2="262" stroke="#b91c1c" stroke-width="3"/>
+        <line x1="530" y1="28" x2="530" y2="262" stroke="#1f64c8" stroke-width="3"/>
+        <line x1="30" y1="60" x2="50" y2="60" stroke="#b91c1c" stroke-width="3"/>
+        <!-- F2 -->
+        <circle cx="50" cy="60" r="3" fill="#1b2430"/><circle cx="90" cy="60" r="3" fill="#1b2430"/>
+        <line id="kF2" class="kontak" x1="50" y1="60" x2="88" y2="60"/><text x="58" y="36">F2</text>
+        <path class="kawat" data-seg="f2" d="M90,60 H110 M100,60 V230 H110"/>
+        <!-- F3 95-96 -->
+        <circle cx="110" cy="60" r="3" fill="#1b2430"/><circle cx="150" cy="60" r="3" fill="#1b2430"/>
+        <line x1="148" y1="50" x2="148" y2="60" stroke="#1b2430" stroke-width="2"/>
+        <line id="k9596" class="kontak" x1="110" y1="60" x2="150" y2="60"/><text x="104" y="36">F3 95-96</text>
+        <path class="kawat" data-seg="9596" d="M150,60 H170"/>
+        <!-- S1 -->
+        <circle cx="170" cy="60" r="3" fill="#1b2430"/><circle cx="210" cy="60" r="3" fill="#1b2430"/>
+        <line x1="208" y1="50" x2="208" y2="60" stroke="#1b2430" stroke-width="2"/>
+        <line id="kS1" class="kontak" x1="170" y1="60" x2="210" y2="60"/><text x="166" y="36">S1 STOP</text>
+        <path class="kawat" data-seg="s1" d="M210,60 H260 M240,60 V110 H260"/>
+        <!-- S2 -->
+        <circle cx="260" cy="60" r="3" fill="#1b2430"/><circle cx="300" cy="60" r="3" fill="#1b2430"/>
+        <line id="kS2" class="kontak" x1="260" y1="60" x2="298" y2="60"/><text x="254" y="36">S2 START</text>
+        <path class="kawat" data-seg="s2" d="M300,60 H330"/>
+        <!-- K1 13-14 -->
+        <circle cx="260" cy="110" r="3" fill="#1b2430"/><circle cx="300" cy="110" r="3" fill="#1b2430"/>
+        <line id="k1314" class="kontak" x1="260" y1="110" x2="298" y2="110"/><text x="254" y="132" class="label-kecil">K1 13-14 (pengunci)</text>
+        <path class="kawat" data-seg="k13" d="M300,110 H330 V60"/>
+        <!-- kumparan K1 + H1 -->
+        <path class="kawat" data-seg="koil" d="M330,60 H400 M360,60 V160 H424 M440,60 H530 M456,160 H530"/>
+        <rect id="koilK1" class="komp koil" x="400" y="46" width="40" height="28" rx="3"/>
+        <text x="410" y="65" font-weight="700">K1</text><text x="392" y="90" class="label-kecil">A1</text><text x="436" y="90" class="label-kecil">A2</text>
+        <circle id="lampH1" class="komp lampu h1" cx="440" cy="160" r="16"/>
+        <line x1="429" y1="149" x2="451" y2="171" stroke="#1b2430" stroke-width="1.5"/><line x1="451" y1="149" x2="429" y2="171" stroke="#1b2430" stroke-width="1.5"/>
+        <text x="420" y="192" class="label-kecil">H1 JALAN</text>
+        <!-- H2 -->
+        <circle cx="110" cy="230" r="3" fill="#1b2430"/><circle cx="150" cy="230" r="3" fill="#1b2430"/>
+        <line id="k9798" class="kontak" x1="110" y1="230" x2="148" y2="230"/><text x="104" y="252" class="label-kecil">F3 97-98</text>
+        <path class="kawat" data-seg="h2" d="M150,230 H424 M456,230 H530"/>
+        <circle id="lampH2" class="komp lampu h2" cx="440" cy="230" r="16"/>
+        <line x1="429" y1="219" x2="451" y2="241" stroke="#1b2430" stroke-width="1.5"/><line x1="451" y1="219" x2="429" y2="241" stroke="#1b2430" stroke-width="1.5"/>
+        <text x="408" y="270" class="label-kecil">H2 OVERLOAD</text>
+      </svg>
+    </section>
+    <section class="kartu">
+      <h2 style="margin-top:0">Rangkaian daya</h2>
+      <svg id="daya" class="diagram" viewBox="0 0 400 270" role="img" aria-label="Diagram rangkaian daya DOL">
+        <text x="142" y="16" font-weight="700">L1</text><text x="192" y="16" font-weight="700">L2</text><text x="242" y="16" font-weight="700">L3</text>
+        <line x1="150" y1="22" x2="150" y2="50" stroke="#7a4a1e" stroke-width="3"/>
+        <line x1="200" y1="22" x2="200" y2="50" stroke="#1a1a1a" stroke-width="3"/>
+        <line x1="250" y1="22" x2="250" y2="50" stroke="#8a8d91" stroke-width="3"/>
+        <!-- Q1 -->
+        <g>
+          <circle cx="150" cy="50" r="3"/><circle cx="150" cy="85" r="3"/><line id="kQ1a" class="kontak" x1="150" y1="50" x2="150" y2="83"/>
+          <circle cx="200" cy="50" r="3"/><circle cx="200" cy="85" r="3"/><line id="kQ1b" class="kontak" x1="200" y1="50" x2="200" y2="83"/>
+          <circle cx="250" cy="50" r="3"/><circle cx="250" cy="85" r="3"/><line id="kQ1c" class="kontak" x1="250" y1="50" x2="250" y2="83"/>
+          <line x1="135" y1="67" x2="262" y2="67" stroke="#4a5566" stroke-dasharray="4 3"/><text x="272" y="72" font-weight="700">Q1</text>
+        </g>
+        <path class="kawat" data-seg="q1" d="M150,85 V110 M200,85 V110 M250,85 V110"/>
+        <!-- K1 -->
+        <circle cx="150" cy="110" r="3"/><circle cx="150" cy="145" r="3"/><line id="kK1a" class="kontak" x1="150" y1="110" x2="150" y2="143"/>
+        <circle cx="200" cy="110" r="3"/><circle cx="200" cy="145" r="3"/><line id="kK1b" class="kontak" x1="200" y1="110" x2="200" y2="143"/>
+        <circle cx="250" cy="110" r="3"/><circle cx="250" cy="145" r="3"/><line id="kK1c" class="kontak" x1="250" y1="110" x2="250" y2="143"/>
+        <text x="272" y="132" font-weight="700">K1</text><text x="20" y="132" class="label-kecil">1-2 · 3-4 · 5-6</text>
+        <!-- F3 -->
+        <path class="kawat" data-seg="k1" d="M150,145 V160 M200,145 V160 M250,145 V160 M150,186 V198 L184,204 M200,186 V196 M250,186 V198 L216,204"/>
+        <rect class="komp" x="143" y="160" width="14" height="26"/><rect class="komp" x="193" y="160" width="14" height="26"/><rect class="komp" x="243" y="160" width="14" height="26"/>
+        <text x="272" y="178" font-weight="700">F3</text>
+        <!-- motor -->
+        <circle id="motorM1" class="komp motor" cx="200" cy="228" r="26"/>
+        <line id="rotorM1" x1="200" y1="228" x2="200" y2="206" stroke="#14589e" stroke-width="2"/>
+        <text x="186" y="234" font-weight="700">M 3~</text>
+        <text x="236" y="250" class="label-kecil">U1 V1 W1</text>
+        <line x1="226" y1="228" x2="300" y2="228" stroke="#9abf1e" stroke-width="3" stroke-dasharray="8 5"/><text x="306" y="232" class="label-kecil">PE</text>
+      </svg>
+    </section>
+  </div>
+
+  <div class="grid grid-2" style="margin-top:18px">
+    <section class="kartu">
+      <h2 style="margin-top:0">Log urutan kerja</h2>
+      <div id="log" class="log" aria-live="polite"></div>
+    </section>
+    <section class="kartu">
+      <h2 style="margin-top:0">Tantangan <span id="skorTugas" class="lencana"></span></h2>
+      <ol id="tugas" class="tantangan"></ol>
+      <p class="keterangan-3d">Gunakan log untuk menjawab worksheet Pertemuan 13: tuliskan urutan kejadian saat START, STOP, dan overload.</p>
+    </section>
+  </div>
+</main>
+</body>
+</html>

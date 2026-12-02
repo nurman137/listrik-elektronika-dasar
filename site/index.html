@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab Listrik Virtual – MS014 Listrik dan Elektronika Dasar</title>
+<meta name="description" content="Web pembelajaran Listrik dan Elektronika Dasar untuk D3 Teknik Mesin: materi 16 pertemuan, animasi 3D, simulator, kuis, dan worksheet.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="importmap">{"imports":{"three":"./assets/vendor/three/three.module.js","three/addons/":"./assets/vendor/three/addons/"}}</script>
+<script type="module" src="assets/js/site.js"></script>
+<script type="module">
+  import { h, url, progres } from "./assets/js/site.js";
+  import { MODUL } from "./assets/js/data-modul.js";
+  import { Viewer3D } from "./assets/js/viewer3d.js";
+  const v = new Viewer3D(document.getElementById("hero3d"), {
+    src: "assets/models/motor3f.glb", poster: "assets/img/models/motor3f.png", judul: "Motor induksi 3 fasa",
+    autoRotate: true, putarKlip: "rotor_putar", lazy: false, view: [1.0, -1.3, 0.6], zoom: 1.1, xray: true,
+  });
+  // modul minggu ini = modul pertama yang belum selesai
+  const p = progres.baca().modul;
+  const lanjut = MODUL.find((m) => m.jenis === "modul" && !p[m.no]?.selesai) || MODUL[0];
+  const el = document.getElementById("lanjut");
+  el.href = url(`modul/${lanjut.slug}/`);
+  el.querySelector("h3").textContent = `P${lanjut.no}: ${lanjut.judul}`;
+  el.querySelector("p").textContent = lanjut.ringkas;
+</script>
+</head>
+<body data-root="./">
+<main>
+  <section class="hero">
+    <div class="wadah">
+      <div>
+        <span class="lencana aksen">MS014 · 2 SKS · D3 Teknik Mesin</span>
+        <h1>Lab Listrik Virtual untuk Anak Mesin</h1>
+        <p class="lead">Belajar listrik dan elektronika dasar dengan cara <b>Lihat → Coba → Uji</b>: materi ringkas, animasi 3D komponen nyata, simulator yang aman untuk salah, dan kuis dengan pembahasan langsung.</p>
+        <p class="meta">Dosen pengampu: Nur Fitria Pujo · Politeknik Negeri Batam</p>
+        <p style="display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn aksen" href="peta-belajar/">Mulai Belajar →</a>
+          <a class="btn garis" style="color:#fff;border-color:rgba(255,255,255,.6)" href="lab/">Buka Lab Virtual</a>
+        </p>
+      </div>
+      <div>
+        <div id="hero3d"></div>
+        <p class="meta" style="margin-top:6px">Motor induksi 3 fasa (model Blender). Klik “Bongkar” untuk melihat bagian dalamnya.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wadah">
+    <h2>Mulai dari sini</h2>
+    <div class="grid grid-4">
+      <a id="lanjut" class="kartu fitur-kartu" href="modul/01-k3-kelistrikan/">
+        <span class="ikon" aria-hidden="true">📘</span><span class="lencana aksen">Lanjutkan belajar</span>
+        <h3>P1: Pendahuluan dan K3 Kelistrikan</h3><p></p>
+      </a>
+      <a class="kartu fitur-kartu" href="lab/">
+        <span class="ikon" aria-hidden="true">🧪</span><h3>Lab Virtual</h3>
+        <p>Hukum Ohm, Multimeter Virtual, dan Simulator DOL – coba tanpa risiko tersengat.</p>
+      </a>
+      <a class="kartu fitur-kartu" href="k3/">
+        <span class="ikon" aria-hidden="true">⚡</span><h3>K3 Corner</h3>
+        <p>Aturan emas keselamatan listrik, LOTO, efek arus pada tubuh, dan P3K.</p>
+      </a>
+      <a class="kartu fitur-kartu" href="pbl/">
+        <span class="ikon" aria-hidden="true">👥</span><h3>PBL</h3>
+        <p>Panduan, jadwal, dan rubrik modul kelompok (25% nilai akhir).</p>
+      </a>
+    </div>
+
+    <h2>Listrik di Teknik Mesin</h2>
+    <p>Mengapa mahasiswa mesin perlu belajar listrik? Karena hampir semua mesin yang akan kamu operasikan dan rawat digerakkan dan dikendalikan oleh listrik.</p>
+    <div class="strip-mesin">
+      <div><b>🌀</b>Kompresor<br><small>motor, TOR, pressure switch</small></div>
+      <div><b>💧</b>Pompa<br><small>motor 1/3 fasa, DOL</small></div>
+      <div><b>📦</b>Conveyor<br><small>forward–reverse, sequence</small></div>
+      <div><b>⚙️</b>Mesin bubut<br><small>motor spindel, E-stop</small></div>
+      <div><b>🔥</b>Mesin injeksi<br><small>pemanas, sensor, relay</small></div>
+      <div><b>🛠️</b>Bor & gerinda<br><small>motor universal, K3</small></div>
+    </div>
+
+    <h2>Cara belajar di web ini</h2>
+    <div class="grid grid-3">
+      <div class="kartu"><h3 style="margin-top:0">1. Lihat</h3><p>Baca materi ringkas setiap pertemuan, putar dan bongkar model 3D komponen, dan tonton video kurasi.</p></div>
+      <div class="kartu"><h3 style="margin-top:0">2. Coba</h3><p>Gunakan simulator: atur tegangan, pasang probe multimeter, operasikan panel DOL. Salah di sini tidak berbahaya.</p></div>
+      <div class="kartu"><h3 style="margin-top:0">3. Uji</h3><p>Kerjakan kuis (nilai ≥ 70 menandai modul selesai) dan cetak worksheet sebagai tugas terapan.</p></div>
+    </div>
+  </div>
+</main>
+</body>
+</html>
